@@ -227,3 +227,91 @@ button {
     margin-bottom: 0;
   }
 }
+/* Keep the charcoal sign-in surface independent of landing and browser themes. */
+.app-theme .auth-page {
+  --surface: #282828;
+  --background: #171819;
+  --text: #fafafa;
+  --text-secondary: #e5e5e5;
+  --danger: #ff8978;
+  --primary: #ffc09f;
+  --border: #929292;
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  padding: 1rem;
+}
+
+.auth-page .auth-card {
+  margin: auto;
+  width: min(100%, 28rem);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --spacing-lg: clamp(1rem, 5vw, 1.5rem);
+}
+
+.auth-page .auth-card h1 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+}
+
+.auth-page .auth-card p {
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0.875rem 0 0;
+}
+
+.auth-page .auth-card a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 600;
+}
+
+.auth-page .auth-card a:hover { color: white; }
+
+.auth-page .auth-card [role="alert"],
+.auth-page .auth-card [role="status"] {
+  padding: 0.875rem;
+  margin: 1rem 0;
+  border-radius: var(--radius-md);
+  border-left: 4px solid #75dfac;
+  background: #163b30;
+  color: #dcffed !important;
+}
+
+.auth-page .auth-card [role="status"] p { margin: 0 0 0.5rem; }
+
+.auth-page .auth-card [role="alert"] {
+  background: #492328;
+  border-color: #ff978c;
+  color: #ffe3df !important;
+}
+
+.auth-page .auth-card input { font-size: 1rem !important; }
+.auth-page .auth-card input::placeholder { color: #cecece; opacity: 1; }
+
+.auth-page .auth-card button[type="submit"] {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #ff8978;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  background: #b82819 !important;
+  color: white !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+.auth-page .auth-card button[type="submit"]:hover { background: #972316 !important; }
+.auth-page .auth-card button[type="submit"]:disabled { background: #633631 !important; }
+
+.auth-page .auth-card :is(a, button, input, iframe):focus-visible {
+  outline: 3px solid #ffda7c !important;
+  outline-offset: 3px;
+}

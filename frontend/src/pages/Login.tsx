@@ -43,31 +43,15 @@ const Login: React.FC = () => {
     };
 
     return (
-        <div style={{
-            minHeight: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: 'var(--background)',
-            padding: '1rem'
-        }}>
-            <Card className="w-full max-w-md">
+        <main className="auth-page">
+            <Card className="auth-card">
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                     <h1 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--danger)' }}>Bienvenido de nuevo</h1>
                     <p style={{ color: 'var(--text-secondary)' }}>Inicia sesión en tu cuenta</p>
                 </div>
 
                 {error && (
-                    <div style={{
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                        color: 'var(--danger)',
-                        padding: '0.75rem',
-                        borderRadius: 'var(--radius-md)',
-                        marginBottom: '1.5rem',
-                        fontSize: '0.875rem'
-                    }}>
-                        {error}
-                    </div>
+                    <p role="alert">{error}</p>
                 )}
 
                 <form onSubmit={handleSubmit}>
@@ -90,7 +74,7 @@ const Login: React.FC = () => {
                         variant="danger"
                         isLoading={isLoading}
                         style={{ width: '100%', marginTop: '1rem' }}
-                        icon={<LogIn size={20} color='gold' />}
+                        icon={<LogIn size={20}  />}
                     >
                         Iniciar Sesión
                     </Button>
@@ -103,13 +87,13 @@ const Login: React.FC = () => {
                 {publicAccess ? (
                 <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                     ¿No tienes cuenta?{' '}
-                    <Link to="/register" style={{ color: 'var(--primary)', fontWeight: 500, marginLeft: '6px' }}>
+                    <Link to="/register" style={{ fontWeight: 500, marginLeft: '6px' }}>
                         Regístrate
                     </Link>
                 </div>
                 ) : <p>Prueba privada. Solo para cuentas invitadas. El registro aún no está abierto.</p>}
             </Card>
-        </div>
+        </main>
     );
 };
 

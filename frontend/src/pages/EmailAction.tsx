@@ -44,8 +44,8 @@ function EmailForm({ verify, token }: { verify: boolean; token: string }) {
         }
     }
 
-    return <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh', padding: '1rem' }}>
-        <Card className="w-full max-w-md">
+    return <main className="auth-page">
+        <Card className="auth-card">
             <h1 style={{ fontSize: '1.5rem', color: 'var(--danger)' }}>
                 {verify ? 'Verificar el correo' : 'Recuperar la contraseña'}
             </h1>
@@ -63,5 +63,5 @@ function EmailForm({ verify, token }: { verify: boolean; token: string }) {
             </form>}
             <p><Link to="/login">Iniciar sesión</Link></p>
         </Card>
-    </div>;
+    </main>;
 }

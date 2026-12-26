@@ -61,31 +61,15 @@ const Register: React.FC = () => {
     };
 
     return (
-        <div style={{
-            minHeight: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            backgroundColor: 'var(--background)',
-            padding: '1rem'
-        }}>
-            <Card className="w-full max-w-md">
+        <main className="auth-page">
+            <Card className="auth-card">
                 <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
                     <h1 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '0.5rem', color: 'var(--danger)' }}>Crear Cuenta</h1>
                     <p style={{ color: 'var(--text-secondary)' }}>Únete a Fitness Tracker hoy</p>
                 </div>
 
                 {error && (
-                    <div style={{
-                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                        color: 'var(--danger)',
-                        padding: '0.75rem',
-                        borderRadius: 'var(--radius-md)',
-                        marginBottom: '1.5rem',
-                        fontSize: '0.875rem'
-                    }}>
-                        {error}
-                    </div>
+                    <p role="alert">{error}</p>
                 )}
 
                 {sent ? <div role="status">
@@ -122,7 +106,7 @@ const Register: React.FC = () => {
                         variant="danger"
                         isLoading={isLoading}
                         style={{ width: '100%', marginTop: '1rem', color: 'white' }}
-                        icon={<UserPlus size={20} color='gold' />}
+                        icon={<UserPlus size={20}  />}
                     >
                         Registrarse
                     </Button>
@@ -131,12 +115,12 @@ const Register: React.FC = () => {
 
                 <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                     ¿Ya tienes cuenta?{' '}
-                    <Link to="/login" style={{ color: 'var(--primary)', fontWeight: 500, marginLeft: '6px' }}>
+                    <Link to="/login" style={{ fontWeight: 500, marginLeft: '6px' }}>
                         Inicia Sesión
                     </Link>
                 </div>
             </Card>
-        </div>
+        </main>
     );
 };
 
