@@ -50,6 +50,23 @@ class AccountTests(APITestCase):
             User.objects.create_user('empty')
         self.assertEqual(len(mail.outbox), 1)
 
+    def test_public_registration_cannot_grant_privileges(self):
+        result = self.post('register', dict(self.credentials, role='admin', is_staff=True,
+                                            is_superuser=True, groups=[1]))
+        self.assertEqual(result.status_code, 202)
+        user = User.objects.get()
+        self.assertFalse(user.is_staff or user.is_superuser or user.groups.exists())
+        self.assertEqual(self.post('verify', dict(self.credentials, token=self.token())).status_code, 204)
+        access = self.post('login', self.credentials).data['access']
+        self.client.credentials(HTTP_AUTHORIZATION='Bearer ' + access)
+        self.assertEqual(self.client.get('/api/auth/me/').data['role'], 'usuario')
+        self.assertEqual(self.client.post('/api/ejercicios/', {}).status_code, 403)
+
+    def test_login_limit(self):
+        for _ in range(12):
+            self.assertEqual(self.post('login', self.credentials).status_code, 401)
+        self.assertEqual(self.post('login', self.credentials).status_code, 429)
+
     def test_input(self):
         for data in ({}, {'email': 'bad'}, {'email': ''}, {'username': 'tester'}):
             for endpoint in ('register', 'login'):

@@ -111,6 +111,7 @@ const Register: React.FC = () => {
                         Registrarse
                     </Button>
                 </form>}
+                <p><Link to="/privacidad">Privacidad · Privacy</Link></p>
                 <GoogleButton />
 
                 <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>

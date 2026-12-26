@@ -147,3 +147,26 @@ Vercel, raíz frontend, npm ci y npm run build, salida dist, VITE_API_URL=https:
 La web mantiene cerrado el registro y el formulario de contacto por defecto. Solo VITE_PUBLIC_ACCESS=true al compilar los abre. VITE_PRIVACY_EMAIL es opcional y se publica en la web si se configura. Usar únicamente una dirección aprobada para difusión pública. Revisar el aviso antes de la apertura.
 
 Esta bandera solo controla la interfaz. Durante el piloto dejar CONTACT_RECIPIENT vacío para desactivar el contacto en Django y limitar FITTRACK_AUTH_RECIPIENTS al buzón autorizado. La lista limita envíos, no impide crear cuentas pendientes en la API. Conservar Google en modo de pruebas y restringir el acceso en el servidor si se necesita un piloto cerrado.
+
+## Candidata de apertura pública posterior al piloto
+
+Este bloque sustituye las instrucciones de activación del piloto para la apertura. Las variables del servidor ya están implementadas. No requiere cambios de esquema, datos ni roles.
+
+### Antes de abrir
+
+- El titular debe revisar el aviso en /privacidad y /privacidad?lang=en, confirmar identidad, buzón, finalidades y bases jurídicas, tratamiento de posibles datos de salud en notas o registros, proveedores, transferencias internacionales y tecnologías de terceros. Revisar procedencia y tratamiento de direcciones académicas de prueba antes de permitir reenvíos a cualquier dirección. No enviar invitaciones masivas.
+- Determinar y comunicar criterios o plazos de conservación de cuentas pendientes, cuentas inactivas, registros de entrenamiento, mensajes, logs y respaldos. La expiración de enlaces no elimina cuentas. Acordar tratamiento de restauraciones y borrado en proveedores.
+- Confirmar derechos aplicables, identificación del solicitante, tramitación de acceso, rectificación, borrado, limitación, oposición y portabilidad, retirada de consentimiento cuando corresponda, recurso ante la autoridad competente y plazos aplicables. La gestión es manual. Esta revisión técnica no certifica cumplimiento.
+- Verificar que Google admite usuarios externos en producción, con marca, dominios, política y origen https://fitness-tracker-khaki-eight.vercel.app aprobados según corresponda. Conservar solo identidad básica. Confirmar que el correo del titular coincide con el contacto ya publicado. Guardar configuración anterior y versión Vercel para revertir.
+
+### Activación coordinada
+
+1. Preparar la compilación pública de Vercel sin promoverla. Usar VITE_PUBLIC_ACCESS=true, VITE_API_URL=https://rigores.pythonanywhere.com/api/ y conservar VITE_GOOGLE_CLIENT_ID igual a GOOGLE_CLIENT_ID de Django. VITE_PRIVACY_EMAIL puede quedar sin definir para usar el buzón publicado en la landing. La bandera también muestra el formulario de sugerencias.
+2. En PythonAnywhere quitar FITTRACK_PILOT_EMAIL de todas las fuentes, incluida WSGI y cualquier archivo de entorno. Un valor vacío bloquea todas las direcciones. Configurar FITTRACK_AUTH_RECIPIENTS con el carácter literal * y CONTACT_RECIPIENT con el buzón fijo aprobado. Mantener EMAIL_MODE=resend, DEFAULT_FROM_EMAIL=no-reply@fitnessmail.joseconesa.com, FRONTEND_URL=https://fitness-tracker-khaki-eight.vercel.app, DEBUG=False, FITTRACK_MAIL_DIR persistente, claves y base existentes. Recargar trabajadores. Desde ese momento la API pública acepta altas.
+3. Promover la web y verificar con destinatarios autorizados registro, confirmación, acceso por contraseña y Google, recuperación, contactos y perfil. GET /api/auth/me/ debe devolver usuario para cuentas nuevas y admin solo para el superusuario existente. Los grupos y privilegios se administran en Django. Google identifica por sub. Para correo coincidente sin vínculo se devuelve 409 y se requiere sesión local verificada, contraseña y consentimiento en Estadísticas.
+
+### Límites y reversión
+
+Autenticación anónima comparte 30 solicitudes por minuto por IP. Login admite 12 intentos por correo en 5 minutos, las solicitudes de correo 5 por dirección en 15 minutos y contacto 4 por IP en 10 minutos. La vinculación Google limita a 5 por minuto. Confirmar la IP de origen tras el proxy y considerar que el caché local se reinicia y puede variar entre procesos. Hay 70 reservas de autenticación y 10 de contacto por 24 horas móviles, incluidos intentos fallidos. Otros consumidores del proveedor quedan fuera de esos límites. Vigilar la cuota mensual y los errores de entrega. El 202 genérico no prueba entrega y un abuso distribuido puede agotar el cupo o dejar altas pendientes.
+
+Para cerrar nuevas altas y correo a terceros, restaurar FITTRACK_PILOT_EMAIL y FITTRACK_AUTH_RECIPIENTS al buzón autorizado y vaciar CONTACT_RECIPIENT. Recargar y volver a la versión privada de Vercel o recompilar con VITE_PUBLIC_ACCESS=false. Revisar el estado anterior de Google. Esto no invalida JWT, enlaces ya emitidos ni el login tradicional de cuentas ya verificadas. No restaurar una base antigua ni eliminar altas para revertir este cambio de configuración.
