@@ -1,3 +1,4 @@
+import GoogleButton from '../components/GoogleButton';
 import React, { useEffect, useState } from 'react';
 import { Activity, Dumbbell, Calendar } from 'lucide-react';
 import Layout from '../components/Layout';
@@ -88,6 +89,7 @@ const Dashboard: React.FC = () => {
                     </div>
                 </Card>
             </div>
+            <GoogleButton link />
         </Layout>
     );
 };

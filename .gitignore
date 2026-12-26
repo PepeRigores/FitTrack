@@ -38,3 +38,34 @@ yarn-error.log*
 # Scratch & temporary files
 *.old
 temp_*.txt
+
+# Local settings and private key material
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel/
+
+# Local databases, journals, dumps and generated Django output
+*.sqlite
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.sql
+*.sql.gz
+*.dump
+/backend/data_backup*.json
+/backend/staticfiles/
+
+# Tool caches and reports
+*.tsbuildinfo
+.coverage*
+htmlcov/
+coverage/
+.mypy_cache/
+.ruff_cache/
+*.log

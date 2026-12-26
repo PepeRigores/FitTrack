@@ -1,3 +1,4 @@
+import GoogleButton from '../components/GoogleButton';
 import React, { useState, useContext, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
@@ -10,11 +11,11 @@ import { AuthContext } from '../context/AuthContext';
 
 const Register: React.FC = () => {
     const [formData, setFormData] = useState({
-        username: '',
         email: '',
         password: '',
         confirmPassword: ''
     });
+    const [sent, setSent] = useState(false);
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const navigate = useNavigate();
@@ -45,18 +46,15 @@ const Register: React.FC = () => {
         setIsLoading(true);
         try {
             await api.post('auth/register/', {
-                username: formData.username,
                 email: formData.email,
                 password: formData.password
             });
-            navigate('/login');
-        } catch (err: unknown) {
-            console.error('Registration error:', err);
-            if (axios.isAxiosError(err)) {
-                setError(err.response?.data?.username?.[0] || 'Registro fallido. Por favor intenta de nuevo.');
-            } else {
-                setError('Registro fallido. Por favor intenta de nuevo.');
-            }
+            setSent(true);
+        } catch (err) {
+            const status = axios.isAxiosError(err) && err.response?.status;
+            setError(status === 429 ? 'Espera unos minutos antes de volver a intentarlo.'
+                : status === 400 ? 'Revisa el correo y usa una contraseña de al menos 8 caracteres, poco común y distinta de tu correo.'
+                : 'No se pudo completar el registro.');
         } finally {
             setIsLoading(false);
         }
@@ -90,14 +88,10 @@ const Register: React.FC = () => {
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit}>
-                    <Input
-                        label="Usuario"
-                        name="username"
-                        value={formData.username}
-                        onChange={handleChange}
-                        required
-                    />
+                {sent ? <div role="status">
+                    <p>Si procede, recibirás un enlace de verificación. Revisa también el correo no deseado.</p>
+                    <Link to="/verify">Solicitar otro enlace</Link>
+                </div> : <form onSubmit={handleSubmit}>
                     <Input
                         label="Correo Electrónico"
                         type="email"
@@ -108,7 +102,7 @@ const Register: React.FC = () => {
                     />
                     <Input
                         label="Contraseña"
-                        type="password"
+                        type="password" autoComplete="new-password"
                         name="password"
                         value={formData.password}
                         onChange={handleChange}
@@ -116,7 +110,7 @@ const Register: React.FC = () => {
                     />
                     <Input
                         label="Confirmar Contraseña"
-                        type="password"
+                        type="password" autoComplete="new-password"
                         name="confirmPassword"
                         value={formData.confirmPassword}
                         onChange={handleChange}
@@ -132,7 +126,8 @@ const Register: React.FC = () => {
                     >
                         Registrarse
                     </Button>
-                </form>
+                </form>}
+                <GoogleButton />
 
                 <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                     ¿Ya tienes cuenta?{' '}

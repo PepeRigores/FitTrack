@@ -1,15 +1,18 @@
+import { AuthContext } from '../context/AuthContext';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Plus, Edit2, Trash2, Search, CheckCircle } from 'lucide-react';
+import { Heart, Plus, Edit2, Trash2, Search, CheckCircle } from 'lucide-react';
 import Layout from '../components/Layout';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Modal from '../components/ui/Modal';
-import { getEjercicios, createEjercicio, updateEjercicio, deleteEjercicio } from '../services/api';
+import { getFavorites, setFavorite, getEjercicios, createEjercicio, updateEjercicio, deleteEjercicio } from '../services/api';
 import type { Ejercicio } from '../types';
 
 const Exercises: React.FC = () => {
+    const { user } = React.useContext(AuthContext);
+    const canEdit = user?.role === 'admin' || user?.role === 'entrenador';
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const selectMode = searchParams.get('selectMode') === 'true';
@@ -19,7 +22,11 @@ const Exercises: React.FC = () => {
         ? new Set(existingExercisesParam.split(',').map(Number))
         : new Set<number>();
     const [exercises, setExercises] = useState<Ejercicio[]>([]);
-    const [filteredExercises, setFilteredExercises] = useState<Ejercicio[]>([]);
+    const [onlyFavorites, showFavorites] = useState(false);
+    const [selection, setSelection] = useState<{ owner: number, ids: number[] }>();
+    const [failed, setFailed] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const favorites = selection && selection.owner === user?.id ? selection.ids : undefined;
     const [searchTerm, setSearchTerm] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -32,14 +39,47 @@ const Exercises: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        const lowerTerm = searchTerm.toLowerCase();
-        setFilteredExercises(
-            exercises.filter(ex =>
-                ex.nombre.toLowerCase().includes(lowerTerm) ||
-                ex.categoria.toLowerCase().includes(lowerTerm)
-            )
-        );
-    }, [searchTerm, exercises]);
+        if (!user || saving) return;
+        let current = true;
+        let version = 0;
+        const sync = async () => {
+            const request = ++version;
+            try {
+                const ids = await getFavorites();
+                if (current && request === version) {
+                    setSelection({ owner: user.id, ids });
+                    setFailed(false);
+                }
+            } catch {
+                if (current && request === version) setFailed(true);
+            }
+        };
+        void sync();
+        window.addEventListener('focus', sync);
+        return () => { current = false; window.removeEventListener('focus', sync); };
+    }, [user, saving, onlyFavorites]);
+
+    const [writeError, setWriteError] = useState(false);
+    const toggle = async (id: number) => {
+        if (!favorites || saving || !user) return;
+        setSaving(true);
+        setWriteError(false);
+        const enabled = !favorites.includes(id);
+        try {
+            await setFavorite(id, enabled);
+            setSelection({ owner: user.id, ids: enabled ? [...favorites, id] : favorites.filter(x => x !== id) });
+        } catch {
+            setWriteError(true);
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    const lowerTerm = searchTerm.trim().toLowerCase();
+    const filteredExercises = exercises.filter(ex =>
+        (!onlyFavorites || favorites?.includes(ex.id)) &&
+        [ex.nombre, ex.categoria].some(value => value.toLowerCase().includes(lowerTerm))
+    );
 
     const fetchExercises = async () => {
         try {
@@ -76,8 +116,8 @@ const Exercises: React.FC = () => {
             try {
                 await deleteEjercicio(id);
                 setExercises(exercises.filter(ex => ex.id !== id));
-            } catch (error) {
-                console.error('Error deleting exercise:', error);
+            } catch {
+                window.alert('No se pudo eliminar. Los ejercicios con registros están protegidos.');
             }
         }
     };
@@ -103,9 +143,9 @@ const Exercises: React.FC = () => {
         <Layout>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
                 <h1 style={{ fontSize: '2rem', fontWeight: 700 }}>{selectMode ? 'Selecciona un Ejercicio' : 'Ejercicios'}</h1>
-                <Button onClick={() => openModal()} icon={<Plus size={20} />}>
+                {canEdit && <Button onClick={() => openModal()} icon={<Plus size={20} />}>
                     Crear ejercicio
-                </Button>
+                </Button>}
             </div>
 
             <div style={{ marginBottom: '2rem' }}>
@@ -120,12 +160,26 @@ const Exercises: React.FC = () => {
                 </div>
             </div>
 
+            <div role="group" aria-label="Filtrar ejercicios" style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+                <Button variant={onlyFavorites ? 'secondary' : 'primary'} aria-pressed={!onlyFavorites} onClick={() => showFavorites(false)}>Todos</Button>
+                <Button variant={onlyFavorites ? 'primary' : 'secondary'} aria-pressed={onlyFavorites} onClick={() => showFavorites(true)}>Favoritos</Button>
+            </div>
+            {(failed || writeError) && <p role="alert">No se pudieron sincronizar tus favoritos. Vuelve a intentarlo.</p>}
+            {onlyFavorites && favorites && !failed && !isLoading && !filteredExercises.length && <p>No hay favoritos que mostrar.</p>}
             {isLoading ? (
                 <div>Cargando...</div>
             ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
                     {filteredExercises.map((exercise) => (
                         <Card key={exercise.id} title={exercise.nombre}>
+                            <Button size="sm" variant="secondary" disabled={!favorites || saving}
+                                aria-pressed={!!favorites?.includes(exercise.id)}
+                                aria-label={`Favorito: ${exercise.nombre}`}
+                                style={{ marginBottom: 10, alignSelf: 'start' }}
+                                icon={<Heart size={16} fill={favorites?.includes(exercise.id) ? 'currentColor' : 'none'} />}
+                                onClick={() => toggle(exercise.id)}>
+                                {favorites?.includes(exercise.id) ? 'Quitar de favoritos' : 'Añadir a favoritos'}
+                            </Button>
                             {exercise.imagen && (
                                 <div style={{ marginBottom: '1rem', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: 'rgba(0,0,0,0.03)' }}>
                                     <img
@@ -187,12 +241,12 @@ const Exercises: React.FC = () => {
                                     )
                                 ) : (
                                     <>
-                                        <Button variant="secondary" size="sm" onClick={() => openModal(exercise)} icon={<Edit2 size={16} />}>
+                                        {canEdit && <Button variant="secondary" size="sm" onClick={() => openModal(exercise)} icon={<Edit2 size={16} />}>
                                             Editar
-                                        </Button>
-                                        <Button variant="danger" size="sm" onClick={() => handleDelete(exercise.id)} icon={<Trash2 size={16} />}>
+                                        </Button>}
+                                        {user?.role === 'admin' && <Button variant="danger" size="sm" onClick={() => handleDelete(exercise.id)} icon={<Trash2 size={16} />}>
                                             Eliminar
-                                        </Button>
+                                        </Button>}
                                     </>
                                 )}
                             </div>
@@ -202,7 +256,7 @@ const Exercises: React.FC = () => {
             )}
 
             <Modal
-                isOpen={isModalOpen}
+                isOpen={canEdit && isModalOpen}
                 onClose={() => setIsModalOpen(false)}
                 title={currentExercise.id ? 'Editar Ejercicio' : 'Nuevo Ejercicio'}
             >

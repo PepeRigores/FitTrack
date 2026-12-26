@@ -11,3 +11,5 @@ cryptography>=42.0.0
 # mysqlclient>=2.2.0  # Opcional: requiere cabeceras nativas de MySQL/MariaDB
 dj-database-url==2.1.0
 
+google-auth[requests]>=2.40,<3
+requests>=2.32.4,<3

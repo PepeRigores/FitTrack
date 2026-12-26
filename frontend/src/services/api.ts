@@ -1,9 +1,30 @@
 import axios from 'axios';
 
-const defaultUrl = 'https://rigores.pythonanywhere.com/api/';
+const localHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
+const localMode = import.meta.env.DEV || localHosts.has(window.location.hostname);
 
-const rawApiUrl = import.meta.env.VITE_API_URL || defaultUrl;
-const API_URL = rawApiUrl.endsWith('/') ? rawApiUrl : `${rawApiUrl}/`;
+function resolveApiUrl(configured?: string): string {
+    const target = configured?.trim() || (localMode ? '' : 'https://rigores.pythonanywhere.com/api/');
+    let url: URL;
+    try {
+        url = new URL(target);
+        if (url.username || url.password || url.search || url.hash ||
+            !['http:', 'https:'].includes(url.protocol) ||
+            (localMode && (!localHosts.has(url.hostname) || !/\/api\/?$/.test(url.pathname)))) {
+            throw new Error('URL no permitida');
+        }
+    } catch {
+        const message = localMode
+            ? 'Configura VITE_API_URL con una API local explícita (http://127.0.0.1:8000/api/) y reinicia Vite.'
+            : 'VITE_API_URL no válida';
+        (document.getElementById('root') ?? document.body).textContent = message;
+        throw new Error(message);
+    }
+    if (!localMode && url.protocol !== 'https:') throw new Error('La API pública requiere HTTPS');
+    return url.href.endsWith('/') ? url.href : url.href + '/';
+}
+
+const API_URL = resolveApiUrl(import.meta.env.VITE_API_URL);
 
 const api = axios.create({
     baseURL: API_URL,
@@ -15,7 +36,8 @@ const api = axios.create({
 api.interceptors.request.use(
     (config) => {
         const token = localStorage.getItem('token');
-        if (token) {
+        if (token && (!config.url?.startsWith('auth/') ||
+            config.url === 'auth/me/' || config.url === 'auth/google/link/')) {
             config.headers['Authorization'] = `Bearer ${token}`;
         }
         return config;
@@ -29,20 +51,24 @@ api.interceptors.response.use(
     (response) => response,
     async (error) => {
         const originalRequest = error.config;
-        if (error.response?.status === 401 && !originalRequest._retry) {
+        if (error.response?.status === 401 && originalRequest.headers.Authorization && !originalRequest._retry) {
             originalRequest._retry = true;
+            const refreshToken = localStorage.getItem('refreshToken');
             try {
-                const refreshToken = localStorage.getItem('refreshToken');
                 if (refreshToken) {
                     const response = await axios.post(`${API_URL}auth/refresh/`, {
                         refresh: refreshToken,
                     });
+                    if (refreshToken !== localStorage.getItem('refreshToken')) return Promise.reject(error);
                     localStorage.setItem('token', response.data.access);
-                    api.defaults.headers['Authorization'] = `Bearer ${response.data.access}`;
+                    if (originalRequest.url !== 'auth/me/') window.dispatchEvent(new Event('profile-refresh'));
                     return api(originalRequest);
                 }
             } catch (refreshError) {
-                console.error("Token refresh failed", refreshError);
+                if (refreshToken !== localStorage.getItem('refreshToken') ||
+                    !axios.isAxiosError(refreshError) || refreshError.response?.status !== 401) {
+                    return Promise.reject(refreshError);
+                }
                 localStorage.removeItem('token');
                 localStorage.removeItem('refreshToken');
                 window.location.href = '/login';
@@ -132,3 +158,22 @@ export const getEstadisticas = async () => {
     const response = await api.get('estadisticas/');
     return response.data;
 };
+
+export const getFavorites = async () =>
+    (await api.get<{ ejercicio_id: number }[]>('favoritos/')).data.map(row => row.ejercicio_id);
+
+export const setFavorite = (id: number, enabled: boolean) =>
+    api.request({ method: enabled ? 'PUT' : 'DELETE', url: `favoritos/${id}/` });
+
+export async function suggestExercise(fields: FormData) {
+    // Public form, independent of the signed-in session and token refresh.
+    const response = await axios.post(`${API_URL}contacto/`, Object.fromEntries(fields), {
+        timeout: 12000, validateStatus: () => true,
+    });
+    if (response.status === 202 && typeof response.data?.simulated === 'boolean') {
+        return response.data.simulated ? 'simulated' : 'sent';
+    }
+    if (response.status === 429) return 'limited';
+    if ([400, 413].includes(response.status)) return 'invalid';
+    return 'failed';
+}

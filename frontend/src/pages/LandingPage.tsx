@@ -1,3 +1,4 @@
+import { publicAccess } from '../access';
 import { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import '../assets/styles/landing/bootstrap.min.css';
@@ -7,15 +8,43 @@ import '../assets/styles/landing/tooplate-gymso-style.css';
 import { Dumbbell, LayoutDashboard } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 
+import { suggestExercise } from '../services/api';
+
+const feedback = {
+    idle: '',
+    sending: 'Enviando…',
+    sent: 'Gracias. Tu sugerencia se ha enviado.',
+    simulated: 'Prueba local completada. No se ha enviado ningún correo.',
+    limited: 'Se ha alcanzado el límite de mensajes. Inténtalo más tarde.',
+    invalid: 'Revisa el correo y escribe un mensaje de 5 a 1200 caracteres.',
+    failed: 'No se pudo confirmar el envío. Conservamos el texto en el formulario para que puedas reintentarlo.',
+};
+
 const LandingPage = () => {
+    const [status, setStatus] = useState<keyof typeof feedback>('idle');
+    const busy = status === 'sending';
+    const error = ['limited', 'failed', 'invalid'].includes(status);
+    const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (busy) return;
+        const form = event.currentTarget;
+        setStatus('sending');
+        try {
+            const result = await suggestExercise(new FormData(form));
+            if (result === 'sent' || result === 'simulated') form.reset();
+            setStatus(result);
+        } catch {
+            setStatus('failed');
+        }
+    };
+
     const navigate = useNavigate();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const { isAuthenticated } = useContext(AuthContext);
+    const { isAuthenticated, logout } = useContext(AuthContext);
     const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
     const handleLogout = () => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('refreshToken');
+        logout();
         window.location.href = '/';
     };
 
@@ -80,8 +109,8 @@ const LandingPage = () => {
                                     </>
                                 ) : (
                                     <>
-                                        <button onClick={() => navigate('/register')} className="btn custom-btn mt-3" data-aos="fade-up" data-aos-delay="600">Regístrate</button>
-                                        <button onClick={() => navigate('/login')} className="btn custom-btn bordered mt-3" data-aos="fade-up" data-aos-delay="700">log in</button>
+                                        {publicAccess && <button onClick={() => navigate('/register')} className="btn custom-btn mt-3" data-aos="fade-up" data-aos-delay="600">Regístrate</button>}
+                                        <button onClick={() => navigate('/login')} className="btn custom-btn bordered mt-3" data-aos="fade-up" data-aos-delay="700">{publicAccess ? 'Iniciar sesión' : 'Acceso piloto'}</button>
                                     </>
                                 )}
                             </div>
@@ -100,14 +129,14 @@ const LandingPage = () => {
                             {isAuthenticated ? (
                                 <button onClick={() => navigate('/dashboard')} className="btn custom-btn bg-color mt-3" data-aos="fade-up" data-aos-delay="300">Volver a entrar</button>
                             ) : (
-                                <button onClick={() => navigate('/register')} className="btn custom-btn bg-color mt-3" data-aos="fade-up" data-aos-delay="300">Regístrate y comienza!</button>
+                                publicAccess && <button onClick={() => navigate('/register')} className="btn custom-btn bg-color mt-3" data-aos="fade-up" data-aos-delay="300">Regístrate y comienza!</button>
                             )}
                         </div>
                         <div className="mr-lg-auto mt-3 col-lg-4 col-md-6 col-12">
                             <div className="about-details">
                                 <div>
                                     <h2 className="mb-3 text-white" data-aos="fade-up">¿Cómo funciona?</h2>
-                                    <h6 className="mb-4 text-white" data-aos="fade-up">Crea tus ejercicios y organiza tus entrenamientos</h6>
+                                    <h6 className="mb-4 text-white" data-aos="fade-up">Elige ejercicios del catálogo y organiza tus entrenamientos</h6>
                                     <p data-aos="fade-up" data-aos-delay="200">Cada ejercicio tiene su propia descripción, duración y repeticiones</p>
                                 </div>
                             </div>
@@ -121,7 +150,7 @@ const LandingPage = () => {
                 <div className="container" style={{ paddingTop: '60px' }}>
                     <div className="row">
                         <div className="col-lg-12 col-12 text-center mb-5">
-                            <h6 data-aos="fade-up">crea tus ejercicios o elige entre una gran variedad de nuestro staff</h6>
+                            <h6 data-aos="fade-up">Los entrenadores crean y actualizan los ejercicios del catálogo</h6>
                             <h2 data-aos="fade-up" data-aos-delay="200">y organiza tus <Link to="/dashboard" style={{ color: 'var(--red)', fontWeight: 'bold' }}>entrenamientos!</Link></h2>
                         </div>
                         <div className="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="400">
@@ -235,12 +264,20 @@ const LandingPage = () => {
                     <div className="row">
                         <div className="ml-auto col-lg-5 col-md-6 col-12">
                             <h2 className="mb-4 pb-2" data-aos="fade-up" data-aos-delay="200">Dudas o sugerencias:</h2>
-                            <form action="#" method="post" className="contact-form webform" data-aos="fade-up" data-aos-delay="400" role="form">
-                                <input type="text" className="form-control" name="cf-name" placeholder="Nombre" />
-                                <input type="email" className="form-control" name="cf-email" placeholder="Email" />
-                                <textarea className="form-control" rows={5} name="cf-message" placeholder="Mensaje"></textarea>
-                                <button type="submit" className="form-control" id="submit-button" name="submit">Enviar Mensaje</button>
+                            <p><Link to="/privacidad">Privacidad · Privacy</Link></p>
+                            {!publicAccess ? <p>Estamos en fase de prueba. El registro y el envío de sugerencias aún no están disponibles.</p> : (
+                            <form onSubmit={submit} className="contact-form webform" data-aos="fade-up" data-aos-delay="400"
+                                aria-label="Sugerir un ejercicio" aria-busy={busy} onInput={() => !busy && setStatus('idle')}>
+                                <p>¿Falta un ejercicio en el catálogo? Cuéntanos cuál. El nombre y el correo son opcionales. No incluyas datos de salud, contraseñas ni información de tu cuenta.</p>
+                                <input type="text" className="form-control" name="name" placeholder="Nombre" aria-label="Nombre" autoComplete="name" maxLength={80} disabled={busy} />
+                                <input type="email" className="form-control" name="email" placeholder="Email" aria-label="Correo electrónico" autoComplete="email" maxLength={254} disabled={busy} />
+                                <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
+                                <textarea className="form-control" rows={5} name="message" placeholder="Mensaje" aria-label="Mensaje" required minLength={5} maxLength={1200} disabled={busy} />
+                                <button type="submit" className="form-control" id="submit-button" disabled={busy}>{busy ? feedback.sending : 'Enviar Mensaje'}</button>
                             </form>
+                            )}
+                            <div role="status" aria-live="polite">{!error && feedback[status]}</div>
+                            <div role="alert">{error && feedback[status]}</div>
                         </div>
                         <div className="mx-auto mt-4 mt-lg-0 mt-md-0 col-lg-5 col-md-6 col-12">
                             <h2 className="mb-4" data-aos="fade-up" data-aos-delay="600">Dónde encontrarnos?</h2>
@@ -268,13 +305,6 @@ const LandingPage = () => {
                                     <a href="#">pepe.rigores@gmail.com</a>
                                 </p>
                                 <p><i className="fa fa-phone mr-1"></i> 699 08 65 83</p>
-                            </div>
-                            <div className="d-flex justify-content-center">
-                                <p className="mr-4">
-                                    <i className="fa fa-envelope-o mr-1"></i>
-                                    <a href="#">sebastian@gmail.com</a>
-                                </p>
-                                <p><i className="fa fa-phone mr-1"></i> 647 29 73 67</p>
                             </div>
                         </div>
                     </div>

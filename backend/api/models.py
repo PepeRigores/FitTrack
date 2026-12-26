@@ -49,7 +49,7 @@ class Entrenamiento(models.Model):
 
 class RegistroEjercicio(models.Model):
     entrenamiento = models.ForeignKey(Entrenamiento, on_delete=models.CASCADE, related_name='registros')
-    ejercicio = models.ForeignKey(Ejercicio, on_delete=models.CASCADE)
+    ejercicio = models.ForeignKey(Ejercicio, on_delete=models.PROTECT)
     series = models.PositiveIntegerField(default=1)
     cantidad = models.FloatField(help_text="Repeticiones, minutos o km")
     peso = models.FloatField(help_text="kg", default=0)
@@ -57,3 +57,36 @@ class RegistroEjercicio(models.Model):
 
     def __str__(self):
         return f"{self.ejercicio.nombre} - {self.series}x{self.cantidad} ({self.ejercicio.unidad})"
+
+
+
+class GoogleIdentity(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    subject = models.CharField(max_length=255, unique=True)
+
+
+class VerifiedEmail(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    email = models.EmailField(max_length=254, unique=True)
+
+
+class EmailAction(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    purpose = models.CharField(max_length=10)
+    digest = models.CharField(max_length=64, unique=True)
+    expires = models.DateTimeField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'purpose'], name='one_email_action')
+        ]
+
+
+class Favorito(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    ejercicio = models.ForeignKey(Ejercicio, on_delete=models.CASCADE)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['usuario', 'ejercicio'], name='favorito_por_usuario')
+        ]

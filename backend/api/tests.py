@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 from rest_framework.test import APIClient
 from rest_framework import status
-from .models import Ejercicio, Entrenamiento, RegistroEjercicio
+from .models import VerifiedEmail, Ejercicio, Entrenamiento, RegistroEjercicio
 
 
 class FitTrackAPITests(TestCase):
@@ -14,6 +14,7 @@ class FitTrackAPITests(TestCase):
             email='tester@example.com',
             password='testpassword123'
         )
+        VerifiedEmail.objects.create(user=self.user, email=self.user.email)
         self.other_user = User.objects.create_user(
             username='otheruser',
             email='other@example.com',
@@ -37,14 +38,13 @@ class FitTrackAPITests(TestCase):
             'password': 'newpassword123'
         }
         response = self.client.post(url, data, format='json')
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data['username'], 'newuser')
-        self.assertTrue(User.objects.filter(username='newuser').exists())
+        self.assertEqual(response.status_code, status.HTTP_202_ACCEPTED)
+        self.assertTrue(User.objects.filter(email='newuser@example.com').exists())
 
     def test_user_login_success(self):
         url = '/api/auth/login/'
         data = {
-            'username': 'tester',
+            'email': 'tester@example.com',
             'password': 'testpassword123'
         }
         response = self.client.post(url, data, format='json')
@@ -55,7 +55,7 @@ class FitTrackAPITests(TestCase):
     def test_user_login_invalid_credentials(self):
         url = '/api/auth/login/'
         data = {
-            'username': 'tester',
+            'email': 'tester@example.com',
             'password': 'wrongpassword'
         }
         response = self.client.post(url, data, format='json')
@@ -63,7 +63,7 @@ class FitTrackAPITests(TestCase):
 
     def test_token_refresh(self):
         login_response = self.client.post('/api/auth/login/', {
-            'username': 'tester',
+            'email': 'tester@example.com',
             'password': 'testpassword123'
         }, format='json')
         refresh_token = login_response.data['refresh']

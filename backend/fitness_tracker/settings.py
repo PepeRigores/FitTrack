@@ -31,7 +31,9 @@ if env_file.exists():
 # SECURITY
 # ---------------------------------------------------
 
-SECRET_KEY = os.environ.get("SECRET_KEY", "unsafe-secret-for-dev")
+SECRET_KEY = os.environ["SECRET_KEY"]
+GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "").strip()
+
 
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 
@@ -50,7 +52,7 @@ else:
 # ---------------------------------------------------
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'fitness_tracker.admin_config.FitTrackAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -258,3 +260,40 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # ---------------------------------------------------
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# Mail is isolated by default. SMTP must be explicitly enabled on the server.
+FRONTEND_URL = os.environ.get('FRONTEND_URL', 'http://127.0.0.1:5173').rstrip('/')
+EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+if os.environ.get('EMAIL_MODE') == 'console' and DEBUG:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+elif os.environ.get('EMAIL_MODE') == 'smtp':
+    if not FRONTEND_URL.startswith('https://'):
+        raise ValueError('SMTP requiere FRONTEND_URL HTTPS')
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = os.environ['EMAIL_HOST']
+    EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+    EMAIL_USE_TLS = True
+    EMAIL_HOST_USER = os.environ['EMAIL_HOST_USER']
+    EMAIL_HOST_PASSWORD = os.environ['EMAIL_HOST_PASSWORD']
+    DEFAULT_FROM_EMAIL = os.environ['DEFAULT_FROM_EMAIL']
+    EMAIL_TIMEOUT = 8
+elif os.environ.get('EMAIL_MODE') == 'resend':
+    from urllib.parse import urlsplit
+    from django.core.validators import validate_email
+
+    origin = urlsplit(FRONTEND_URL)
+    if (DEBUG or origin.scheme != 'https' or not origin.hostname or origin.username is not None
+            or origin.path or origin.query or origin.fragment):
+        raise ValueError('Resend requiere DEBUG=False y FRONTEND_URL de origen HTTPS')
+    RESEND_API_KEY = os.environ['RESEND_API_KEY'].strip()
+    if not RESEND_API_KEY:
+        raise ValueError('Falta RESEND_API_KEY')
+    DEFAULT_FROM_EMAIL = os.environ['DEFAULT_FROM_EMAIL'].strip()
+    validate_email(DEFAULT_FROM_EMAIL)
+    EMAIL_BACKEND = 'api.resend_backend.ResendBackend'
+    EMAIL_TIMEOUT = 5
+
+VERIFY_SECONDS = 86400
+RESET_SECONDS = 1800
+REST_FRAMEWORK['NUM_PROXIES'] = 0
+SIMPLE_JWT['CHECK_REVOKE_TOKEN'] = True
+SIMPLE_JWT['TOKEN_REFRESH_SERIALIZER'] = 'api.accounts.RefreshSerializer'

@@ -1,3 +1,4 @@
+import { AuthContext } from '../context/AuthContext';
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Dumbbell, Calendar, LogOut, Menu } from 'lucide-react';
@@ -8,6 +9,7 @@ interface LayoutProps {
 }
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
+    const { user, logout } = React.useContext(AuthContext);
     const location = useLocation();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
@@ -18,8 +20,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     ];
 
     const handleLogout = () => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('refreshToken');
+        logout();
         window.location.href = '/';
     };
 
@@ -92,6 +93,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                         })}
                     </nav>
 
+                    <small style={{ marginTop: 'auto', overflowWrap: 'anywhere' }}>
+                        {user?.email} · {user?.role}
+                    </small>
                     <button
                         onClick={handleLogout}
                         style={{
@@ -102,7 +106,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                             borderRadius: 'var(--radius-md)',
                             color: 'var(--danger)',
                             fontWeight: 500,
-                            marginTop: 'auto',
                             width: '100%',
                             textAlign: 'left',
                         }}

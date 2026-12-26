@@ -1,21 +1,5 @@
 from rest_framework import serializers
-from django.contrib.auth.models import User
 from .models import Ejercicio, Entrenamiento, RegistroEjercicio
-
-class UserSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True)
-
-    class Meta:
-        model = User
-        fields = ('id', 'username', 'email', 'password')
-
-    def create(self, validated_data):
-        user = User.objects.create_user(
-            username=validated_data['username'],
-            email=validated_data.get('email', ''),
-            password=validated_data['password']
-        )
-        return user
 
 class EjercicioSerializer(serializers.ModelSerializer):
     class Meta:
@@ -23,6 +7,12 @@ class EjercicioSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class RegistroEjercicioSerializer(serializers.ModelSerializer):
+    def get_fields(self):
+        fields = super().get_fields()
+        user = self.context['request'].user
+        fields['entrenamiento'].queryset = Entrenamiento.objects.filter(usuario=user)
+        return fields
+
     ejercicio_nombre = serializers.ReadOnlyField(source='ejercicio.nombre')
     ejercicio_imagen = serializers.ReadOnlyField(source='ejercicio.imagen')
     ejercicio_unidad = serializers.ReadOnlyField(source='ejercicio.unidad')

@@ -1,6 +1,9 @@
+import { publicAccess } from '../access';
+import GoogleButton from '../components/GoogleButton';
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { LogIn } from 'lucide-react';
+import axios from 'axios';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 import Card from '../components/ui/Card';
@@ -8,7 +11,7 @@ import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 
 const Login: React.FC = () => {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const { login, isAuthenticated } = useContext(AuthContext);
     const navigate = useNavigate();
@@ -26,11 +29,14 @@ const Login: React.FC = () => {
         setError('');
         setIsLoading(true);
         try {
-            const response = await api.post('auth/login/', { username, password });
-            login(response.data.access, response.data.refresh);
+            const response = await api.post('auth/login/', { email, password });
+            await login(response.data.access, response.data.refresh);
             navigate('/dashboard');
-        } catch {
-            setError('Credenciales inválidas');
+        } catch (err) {
+            const status = axios.isAxiosError(err) && err.response?.status;
+            setError(status === 403 ? 'Confirma tu correo para acceder. Puedes solicitar otro enlace.'
+                : status === 429 ? 'Demasiados intentos. Espera unos minutos.'
+                : status === 401 ? 'Correo o contraseña incorrectos.' : 'No se pudo iniciar sesión.');
         } finally {
             setIsLoading(false);
         }
@@ -66,14 +72,14 @@ const Login: React.FC = () => {
 
                 <form onSubmit={handleSubmit}>
                     <Input
-                        label="Usuario"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
+                        label="Correo electrónico" type="email" autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         required
                     />
                     <Input
                         label="Contraseña"
-                        type="password"
+                        type="password" autoComplete="current-password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
@@ -89,13 +95,19 @@ const Login: React.FC = () => {
                         Iniciar Sesión
                     </Button>
                 </form>
+                <GoogleButton />
+                <p><Link to="/privacidad">Privacidad · Privacy</Link></p>
+                <p><Link to="/reset">¿Olvidaste la contraseña?</Link></p>
+                <p><Link to="/verify">Solicitar enlace de verificación</Link></p>
 
+                {publicAccess ? (
                 <div style={{ marginTop: '1.5rem', textAlign: 'center', fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
                     ¿No tienes cuenta?{' '}
                     <Link to="/register" style={{ color: 'var(--primary)', fontWeight: 500, marginLeft: '6px' }}>
                         Regístrate
                     </Link>
                 </div>
+                ) : <p>Prueba privada. Solo para cuentas invitadas. El registro aún no está abierto.</p>}
             </Card>
         </div>
     );

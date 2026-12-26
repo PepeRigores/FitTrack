@@ -1,28 +1,55 @@
 from rest_framework import viewsets, permissions, status
 from rest_framework.response import Response
-from rest_framework.decorators import action, api_view, permission_classes
-from django.contrib.auth.models import User
+from rest_framework.decorators import api_view, permission_classes
+from django.db.models.deletion import ProtectedError
+from .models import GoogleIdentity
 from .models import Ejercicio, Entrenamiento, RegistroEjercicio
 from .serializers import (
-    UserSerializer, EjercicioSerializer, 
+    EjercicioSerializer,
     EntrenamientoSerializer, RegistroEjercicioSerializer
 )
 
-class UserViewSet(viewsets.ModelViewSet):
-    queryset = User.objects.all()
-    serializer_class = UserSerializer
-    permission_classes = [permissions.AllowAny]
+def role(user):
+    if user.is_superuser:
+        return 'admin'
+    if (user.groups.filter(name='Entrenadores').exists()
+            and user.has_perms(['api.add_ejercicio', 'api.change_ejercicio'])):
+        return 'entrenador'
+    return 'usuario'
 
-    def create(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        self.perform_create(serializer)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+@api_view(['GET'])
+@permission_classes([permissions.IsAuthenticated])
+def me(request):
+    user = request.user
+    return Response({
+        'id': user.pk, 'username': user.username, 'email': user.email, 'role': role(user),
+        'google_linked': GoogleIdentity.objects.filter(user=user).exists(),
+    })
+
+
+class CatalogPermission(permissions.BasePermission):
+    def has_permission(self, request, view):
+        if request.method in permissions.SAFE_METHODS:
+            return True
+        if not request.user.is_authenticated:
+            return False
+        if request.method == 'DELETE':
+            return request.user.is_superuser
+        return role(request.user) in ('admin', 'entrenador')
+
 
 class EjercicioViewSet(viewsets.ModelViewSet):
     queryset = Ejercicio.objects.all()
     serializer_class = EjercicioSerializer
-    permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+    permission_classes = [CatalogPermission]
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response({'detail': 'Este ejercicio tiene registros.'}, status=409)
+
 
 class EntrenamientoViewSet(viewsets.ModelViewSet):
     serializer_class = EntrenamientoSerializer
