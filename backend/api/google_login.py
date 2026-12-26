@@ -1,3 +1,4 @@
+import os
 import time
 from django.core.exceptions import ValidationError
 from uuid import uuid4
@@ -62,6 +63,9 @@ def exchange(request, link):
     except (ValidationError, ValueError, GoogleAuthError, KeyError, TypeError):
         return Response(status=401)
 
+    pilot = os.environ.get("FITTRACK_PILOT_EMAIL")
+    if pilot is not None and email != pilot.strip().lower():
+        return Response(status=403)
     identity = GoogleIdentity.objects.select_related('user').filter(subject=sub).first()
     if link:
         user = request.user

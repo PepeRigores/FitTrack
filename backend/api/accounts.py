@@ -1,3 +1,4 @@
+import os
 import logging
 import secrets
 from concurrent.futures import ThreadPoolExecutor
@@ -137,6 +138,9 @@ class MailRequest(Public):
         email = form.validated_data['email']
         limit('mail:' + email, 5, 900)
         accepted = Response({'detail': 'Si procede, recibirás un correo.'}, status=202)
+        pilot = os.environ.get("FITTRACK_PILOT_EMAIL")
+        if pilot is not None and email != pilot.strip().lower():
+            return accepted
         if register:
             user = User(username='u_' + uuid4().hex, email=email)
             password = form.validated_data['password']

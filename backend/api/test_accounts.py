@@ -100,6 +100,22 @@ class AccountTests(APITestCase):
             self.assertEqual(self.post('reset', self.address).status_code, 202)
         self.assertEqual(self.post('reset', self.address).status_code, 429)
 
+    @patch.dict('os.environ', FITTRACK_PILOT_EMAIL=' Invited@example.org ')
+    def test_pilot(self):
+        from .models import EmailAction, VerifiedEmail
+        blocked = self.post('register', self.credentials)
+        self.assertEqual(blocked.status_code, 202)
+        self.assertFalse(User.objects.filter(**self.address).exists())
+        user = User.objects.create_user('other', **self.credentials)
+        self.assertEqual(self.post('verify/resend', self.address).data, blocked.data)
+        VerifiedEmail.objects.create(user=user, **self.address)
+        self.assertEqual(self.post('reset', self.address).data, blocked.data)
+        self.assertFalse(EmailAction.objects.exists())
+        self.assertFalse(mail.outbox)
+        invited = dict(self.credentials, email='invited@example.org')
+        self.assertEqual(self.post('register', invited).data, blocked.data)
+        self.assertEqual(len(mail.outbox), 1)
+
     def test_legacy(self):
         audit = import_module('api.migrations.0007_email_index').audit
         with self.assertRaisesRegex(RuntimeError, r'3.*1, 2'):

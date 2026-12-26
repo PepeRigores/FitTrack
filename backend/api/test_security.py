@@ -117,6 +117,15 @@ class GoogleTests(APITestCase):
                 'credential': token, 'role': 'admin', 'is_superuser': True, 'groups': [1],
             }, format='json')
 
+    @patch.dict('os.environ', FITTRACK_PILOT_EMAIL=' A@example.com ')
+    def test_google_pilot(self):
+        self.assertEqual(self.sign_in(email='other@example.org').status_code, 403)
+        self.assertFalse(User.objects.exists())
+        self.assertEqual(self.sign_in().status_code, 200)
+        self.assertEqual(self.sign_in(email='other@example.org').status_code, 403)
+        with patch.dict('os.environ', FITTRACK_PILOT_EMAIL=''):
+            self.assertEqual(self.sign_in().status_code, 403)
+
     def test_identity(self):
         response = self.sign_in()
         self.assertEqual(response.status_code, 200)
