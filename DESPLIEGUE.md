@@ -123,7 +123,7 @@ En Django mantener SECRET_KEY y RESEND_API_KEY exclusivamente en su configuraci�
 ```dotenv
 DEBUG=False
 DATABASE_URL=sqlite:////home/<usuario>/FitTrack/backend/db.sqlite3
-FRONTEND_URL=https://fitness-tracker-khaki-eight.vercel.app
+FRONTEND_URL=https://fitness.joseconesa.com
 EMAIL_MODE=resend
 DEFAULT_FROM_EMAIL=no-reply@fitnessmail.joseconesa.com
 CONTACT_RECIPIENT=<buzón autorizado>
@@ -133,7 +133,7 @@ FITTRACK_AUTH_RECIPIENTS=<buzón autorizado>
 
 No usar la ruta de la base activa para ensayos. En el piloto, FITTRACK_AUTH_RECIPIENTS solo permite correo de autenticación a buzones aprobados, separados por coma. Vacío bloquea esos envíos. El asterisco permite todos, reservarlo para una decisión explícita después de resolver direcciones ficticias y revisar abuso. Este filtro limita la entrega, no restringe el acceso al formulario de registro ni evita altas pendientes. Verificar el control del buzón del piloto antes de enviar. No confundirlo con el destinatario fijo del contacto. Sin Reply-To del visitante ni acuse automático. Origin, si llega, debe coincidir con FRONTEND_URL. Los clientes sin Origin siguen limitados por IP y cuota. Las reservas cuentan incluso ante fallos. Máximo 10 sugerencias y 70 correos de autenticación en 24 horas, margen de 20 sobre 100 para el resto del proyecto. Comprobar consumo externo y mensual en Resend. No es un límite global del proveedor.
 
-Vercel, raíz frontend, npm ci y npm run build, salida dist, VITE_API_URL=https://rigores.pythonanywhere.com/api/ y VITE_GOOGLE_CLIENT_ID anterior. Preparar sin promover hasta validar la API. La URL pública autorizada es el origen exacto de FRONTEND_URL. Revisar /privacidad y /privacidad?lang=en con el titular antes de retirar el aviso de borrador. Para Android usar FITTRACK_RELEASE_URL=https://rigores.pythonanywhere.com/api/ y FITTRACK_RELEASE_GOOGLE_ID anterior. El cliente de depuración no cubre la firma de distribución. Registrar paquete release y SHA-1 correctos y completar la marca Google antes de abrir a todos.
+Vercel, raíz frontend, npm ci y npm run build, salida dist, VITE_API_URL=https://rigores.pythonanywhere.com/api/ y VITE_GOOGLE_CLIENT_ID anterior. Preparar sin promover hasta validar la API. La URL pública autorizada es el origen exacto de FRONTEND_URL. Comprobar /privacidad y /privacidad?lang=en en el dominio canónico. Para Android usar FITTRACK_RELEASE_URL=https://rigores.pythonanywhere.com/api/ y FITTRACK_RELEASE_GOOGLE_ID anterior. El cliente de depuración no cubre la firma de distribución. Registrar paquete release y SHA-1 correctos y completar la marca Google antes de abrir a todos.
 
 ### Ventana de cambio y reversión
 
@@ -148,7 +148,13 @@ La web mantiene cerrado el registro y el formulario de contacto por defecto. Sol
 
 Esta bandera solo controla la interfaz. Durante el piloto dejar CONTACT_RECIPIENT vacío para desactivar el contacto en Django y limitar FITTRACK_AUTH_RECIPIENTS al buzón autorizado. La lista limita envíos, no impide crear cuentas pendientes en la API. Conservar Google en modo de pruebas y restringir el acceso en el servidor si se necesita un piloto cerrado.
 
-## Candidata de apertura pública posterior al piloto
+## Publicación del aviso de privacidad
+
+Publicar desde main en Vercel con el proyecto frontend y el dominio canónico https://fitness.joseconesa.com. Mantener VITE_PUBLIC_ACCESS sin definir o en false. Este despliegue no abre registros ni requiere tocar Django. Verificar HTTPS y recarga directa de /privacidad y /privacidad?lang=en, el enlace al titular, AEPD y la redirección de /register a /login. Ante incidencias restaurar la versión anterior de Vercel.
+
+Mantener FRONTEND_URL en el dominio canónico para enlaces de correo. Los orígenes autorizados en el servidor son el canónico y https://fitness-tracker-khaki-eight.vercel.app. El contacto comprueba el origen canónico. Comprobar ese origen también en Google. Conservar datos de cuenta y actividad mientras exista la cuenta. Verificar titularidad antes del borrado manual, revisar solicitudes pendientes tras una restauración y limitar los respaldos a recuperación.
+
+## Apertura pública posterior al piloto (operación independiente)
 
 Este bloque sustituye las instrucciones de activación del piloto para la apertura. Las variables del servidor ya están implementadas. No requiere cambios de esquema, datos ni roles.
 
@@ -157,12 +163,12 @@ Este bloque sustituye las instrucciones de activación del piloto para la apertu
 - El titular debe revisar el aviso en /privacidad y /privacidad?lang=en, confirmar identidad, buzón, finalidades y bases jurídicas, tratamiento de posibles datos de salud en notas o registros, proveedores, transferencias internacionales y tecnologías de terceros. Revisar procedencia y tratamiento de direcciones académicas de prueba antes de permitir reenvíos a cualquier dirección. No enviar invitaciones masivas.
 - Determinar y comunicar criterios o plazos de conservación de cuentas pendientes, cuentas inactivas, registros de entrenamiento, mensajes, logs y respaldos. La expiración de enlaces no elimina cuentas. Acordar tratamiento de restauraciones y borrado en proveedores.
 - Confirmar derechos aplicables, identificación del solicitante, tramitación de acceso, rectificación, borrado, limitación, oposición y portabilidad, retirada de consentimiento cuando corresponda, recurso ante la autoridad competente y plazos aplicables. La gestión es manual. Esta revisión técnica no certifica cumplimiento.
-- Verificar que Google admite usuarios externos en producción, con marca, dominios, política y origen https://fitness-tracker-khaki-eight.vercel.app aprobados según corresponda. Conservar solo identidad básica. Confirmar que el correo del titular coincide con el contacto ya publicado. Guardar configuración anterior y versión Vercel para revertir.
+- Verificar que Google admite usuarios externos en producción, con marca, dominios, política y origen https://fitness.joseconesa.com aprobados según corresponda. Conservar solo identidad básica. Confirmar que el correo del titular coincide con el contacto ya publicado. Guardar configuración anterior y versión Vercel para revertir.
 
 ### Activación coordinada
 
 1. Preparar la compilación pública de Vercel sin promoverla. Usar VITE_PUBLIC_ACCESS=true, VITE_API_URL=https://rigores.pythonanywhere.com/api/ y conservar VITE_GOOGLE_CLIENT_ID igual a GOOGLE_CLIENT_ID de Django. VITE_PRIVACY_EMAIL puede quedar sin definir para usar el buzón publicado en la landing. La bandera también muestra el formulario de sugerencias.
-2. En PythonAnywhere quitar FITTRACK_PILOT_EMAIL de todas las fuentes, incluida WSGI y cualquier archivo de entorno. Un valor vacío bloquea todas las direcciones. Configurar FITTRACK_AUTH_RECIPIENTS con el carácter literal * y CONTACT_RECIPIENT con el buzón fijo aprobado. Mantener EMAIL_MODE=resend, DEFAULT_FROM_EMAIL=no-reply@fitnessmail.joseconesa.com, FRONTEND_URL=https://fitness-tracker-khaki-eight.vercel.app, DEBUG=False, FITTRACK_MAIL_DIR persistente, claves y base existentes. Recargar trabajadores. Desde ese momento la API pública acepta altas.
+2. En PythonAnywhere quitar FITTRACK_PILOT_EMAIL de todas las fuentes, incluida WSGI y cualquier archivo de entorno. Un valor vacío bloquea todas las direcciones. Configurar FITTRACK_AUTH_RECIPIENTS con el carácter literal * y CONTACT_RECIPIENT con el buzón fijo aprobado. Mantener EMAIL_MODE=resend, DEFAULT_FROM_EMAIL=no-reply@fitnessmail.joseconesa.com, FRONTEND_URL=https://fitness.joseconesa.com, DEBUG=False, FITTRACK_MAIL_DIR persistente, claves y base existentes. Recargar trabajadores. Desde ese momento la API pública acepta altas.
 3. Promover la web y verificar con destinatarios autorizados registro, confirmación, acceso por contraseña y Google, recuperación, contactos y perfil. GET /api/auth/me/ debe devolver usuario para cuentas nuevas y admin solo para el superusuario existente. Los grupos y privilegios se administran en Django. Google identifica por sub. Para correo coincidente sin vínculo se devuelve 409 y se requiere sesión local verificada, contraseña y consentimiento en Estadísticas.
 
 ### Límites y reversión
