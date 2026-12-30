@@ -10,6 +10,48 @@ import Modal from '../components/ui/Modal';
 import { getFavorites, setFavorite, getEjercicios, createEjercicio, updateEjercicio, deleteEjercicio } from '../services/api';
 import type { Ejercicio } from '../types';
 
+const ExerciseMedia: React.FC<{ exercise: Ejercicio }> = ({ exercise }) => {
+    const [videoFailed, setVideoFailed] = useState(false);
+    const [imageFailed, setImageFailed] = useState(false);
+    const video = exercise.video?.trim();
+    const image = exercise.imagen?.trim();
+    const videoSrc = video ? `/exercises/${encodeURIComponent(video)}` : undefined;
+    const imageSrc = image ? `/exercises/${encodeURIComponent(image)}` : undefined;
+    const showVideo = !!videoSrc && !videoFailed;
+    const showImage = !!imageSrc && !imageFailed;
+
+    if (!showVideo && !showImage) {
+        return videoFailed ? <p role="status">No se pudo cargar el vídeo.</p> : null;
+    }
+
+    return (
+        <div style={{ marginBottom: '1rem', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: 'rgba(0,0,0,0.03)' }}>
+            {showVideo ? (
+                <video
+                    src={videoSrc}
+                    poster={showImage ? imageSrc : undefined}
+                    aria-label={`Vídeo de ${exercise.nombre}`}
+                    autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    preload="metadata"
+                    style={{ width: '100%', maxHeight: '250px', objectFit: 'contain', display: 'block' }}
+                    onError={() => setVideoFailed(true)}
+                />
+            ) : (
+                <img
+                    src={imageSrc}
+                    alt={exercise.nombre}
+                    style={{ width: '100%', height: 'auto', maxHeight: '250px', objectFit: 'contain', display: 'block' }}
+                    onError={() => setImageFailed(true)}
+                />
+            )}
+        </div>
+    );
+};
+
 const Exercises: React.FC = () => {
     const { user } = React.useContext(AuthContext);
     const canEdit = user?.role === 'admin' || user?.role === 'entrenador';
@@ -180,19 +222,7 @@ const Exercises: React.FC = () => {
                                 onClick={() => toggle(exercise.id)}>
                                 {favorites?.includes(exercise.id) ? 'Quitar de favoritos' : 'Añadir a favoritos'}
                             </Button>
-                            {exercise.imagen && (
-                                <div style={{ marginBottom: '1rem', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: 'rgba(0,0,0,0.03)' }}>
-                                    <img
-                                        src={`/exercises/${exercise.imagen}`}
-                                        alt={exercise.nombre}
-                                        style={{ width: '100%', height: 'auto', maxHeight: '250px', objectFit: 'contain', display: 'block' }}
-                                        onError={(e) => {
-                                            console.error('Error loading image:', `/exercises/${exercise.imagen}`);
-                                            (e.target as HTMLImageElement).parentElement!.style.display = 'none';
-                                        }}
-                                    />
-                                </div>
-                            )}
+                            <ExerciseMedia key={JSON.stringify([exercise.imagen, exercise.video])} exercise={exercise} />
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -207,12 +237,6 @@ const Exercises: React.FC = () => {
                                     <span style={{ color: 'var(--text-secondary)' }}>Unidad:</span>
                                     <span style={{ fontWeight: 500 }}>{exercise.unidad}</span>
                                 </div>
-
-                                {exercise.video && !exercise.imagen && (
-                                    <div style={{ marginTop: '0.5rem', color: 'var(--primary)', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                                        <span>▶ Video disponible</span>
-                                    </div>
-                                )}
                             </div>
 
                             <div style={{ display: 'flex', gap: '1rem', marginTop: 'auto' }}>
