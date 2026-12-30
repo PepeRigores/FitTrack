@@ -44,3 +44,14 @@ class CatalogApiTests(APITestCase):
         self.assertEqual(update.data['musculos_secundarios'],[])
         self.client.force_authenticate(None)
         self.assertEqual(self.client.get(url).data['musculo_principal'],'Pectorales')
+
+
+class LegacyClassificationTests(TestCase):
+    def test_only_empty_metadata_is_filled(self):
+        old = Ejercicio.objects.create(nombre='Prensa inclinada',categoria='Piernas',tipo='Fuerza',unidad='reps',imagen='old.gif',equipamiento=['Otro'])
+        call_command('classify_legacy',apply=True)
+        old.refresh_from_db()
+        self.assertEqual(old.musculo_principal,'Cuádriceps')
+        self.assertEqual(old.equipamiento,['Otro'])
+        self.assertEqual(old.imagen,'old.gif')
+        self.assertEqual(Ejercicio.objects.count(),1)

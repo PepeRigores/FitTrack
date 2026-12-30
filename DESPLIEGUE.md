@@ -191,3 +191,4 @@ Fuente: https://github.com/namnq/workout-free-videos/tree/v2.2.0. Los 143 vídeo
 - `manage.py import_gymplan`: plan sin escritura.
 - `manage.py import_gymplan --apply --limit 1`: primera subida.
 - `manage.py import_gymplan --apply`: resto de ejercicios, reanudable.
+- Tras la importación, `manage.py classify_legacy` propone metadatos vacíos para ejercicios antiguos sin equivalente exacto; `--apply` los completa sin cambiar su vídeo, imagen, ID ni relaciones.
