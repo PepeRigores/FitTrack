@@ -5,11 +5,26 @@ from .emails import normalize
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import Group, User
 
-from .models import Ejercicio, Entrenamiento, RegistroEjercicio
+from .models import Ejercicio, Entrenamiento, RegistroEjercicio, SerieEjercicio
 
 admin.site.register(Ejercicio)
 admin.site.register(Entrenamiento)
-admin.site.register(RegistroEjercicio)
+class SerieEjercicioInline(admin.TabularInline):
+    model = SerieEjercicio
+    extra = 0
+    fields = ('numero', 'cantidad', 'peso', 'descanso')
+    readonly_fields = ('numero', 'cantidad', 'peso', 'descanso')
+    can_delete = False
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(RegistroEjercicio)
+class RegistroAdmin(admin.ModelAdmin):
+    inlines = [SerieEjercicioInline]
+    def get_readonly_fields(self, request, obj=None):
+        return ('series', 'cantidad', 'peso', 'descanso') if obj and obj.series_detalle.exists() else ()
+
 
 
 @admin.action(description='Autorizar como entrenador')

@@ -61,7 +61,7 @@ class EntrenamientoViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return Entrenamiento.objects.filter(usuario=self.request.user).order_by('-fecha')
+        return Entrenamiento.objects.filter(usuario=self.request.user).prefetch_related('registros__ejercicio', 'registros__series_detalle').order_by('-fecha')
 
     def perform_create(self, serializer):
         serializer.save(usuario=self.request.user)
@@ -71,7 +71,7 @@ class RegistroEjercicioViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return RegistroEjercicio.objects.filter(entrenamiento__usuario=self.request.user)
+        return RegistroEjercicio.objects.filter(entrenamiento__usuario=self.request.user).select_related('ejercicio').prefetch_related('series_detalle')
 
 @api_view(['GET'])
 @permission_classes([permissions.IsAuthenticated])

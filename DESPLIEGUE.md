@@ -192,3 +192,6 @@ Fuente: https://github.com/namnq/workout-free-videos/tree/v2.2.0. Los 143 vídeo
 - `manage.py import_gymplan --apply --limit 1`: primera subida.
 - `manage.py import_gymplan --apply`: resto de ejercicios, reanudable.
 - Tras la importación, `manage.py classify_legacy` propone metadatos vacíos para ejercicios antiguos sin equivalente exacto; `--apply` los completa sin cambiar su vídeo, imagen, ID ni relaciones.
+
+### Series individuales y descanso
+Migración 0010: tabla SerieEjercicio relacionada con RegistroEjercicio. Ejecutar `manage.py migrate` con respaldo de la base de producción antes de activar la release. La API GET conserva los campos anteriores y devuelve `detalle_series` con número, cantidad, peso y descanso. POST/PATCH acepta `detalle_series` ordenado, sin exigir los campos antiguos. Los registros históricos se expanden al leerlos; un cliente antiguo no puede aplanar un registro de series diferentes. El temporizador web usa una fecha límite y se resincroniza al volver a la pestaña; no necesita servicios externos.

@@ -68,6 +68,27 @@ class RegistroEjercicio(models.Model):
 
 
 
+class SerieEjercicio(models.Model):
+    """Una serie individual de un ejercicio registrado."""
+    registro = models.ForeignKey(RegistroEjercicio, on_delete=models.CASCADE, related_name='series_detalle')
+    numero = models.PositiveIntegerField()
+    cantidad = models.FloatField(help_text='Repeticiones, minutos o km')
+    peso = models.FloatField(default=0, help_text='kg')
+    descanso = models.PositiveIntegerField(blank=True, null=True, help_text='segundos')
+
+    class Meta:
+        ordering = ['numero']
+        constraints = [
+            models.UniqueConstraint(fields=['registro', 'numero'], name='serie_numero_por_registro'),
+            models.CheckConstraint(condition=models.Q(numero__gte=1), name='serie_numero_positivo'),
+            models.CheckConstraint(condition=models.Q(cantidad__gt=0), name='serie_cantidad_positiva'),
+            models.CheckConstraint(condition=models.Q(peso__gte=0), name='serie_peso_no_negativo'),
+        ]
+
+    def __str__(self):
+        return f'{self.registro} · serie {self.numero}'
+
+
 class GoogleIdentity(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     subject = models.CharField(max_length=255, unique=True)

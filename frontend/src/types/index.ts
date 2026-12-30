@@ -22,6 +22,13 @@ export interface Ejercicio {
 
 }
 
+export interface SerieEjercicio {
+    numero?: number;
+    cantidad: number;
+    peso: number;
+    descanso?: number | null;
+}
+
 export interface RegistroEjercicio {
     id: number;
     entrenamiento: number;
@@ -33,7 +40,8 @@ export interface RegistroEjercicio {
     series: number;
     cantidad: number;
     peso: number;
-    descanso?: number;
+    descanso?: number | null;
+    detalle_series?: SerieEjercicio[];
 }
 
 export interface Entrenamiento {
