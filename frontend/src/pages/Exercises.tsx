@@ -121,7 +121,7 @@ const Exercises: React.FC = () => {
     const clearFilters = () => { setSearchTerm(''); setCategory(''); setMuscle(''); setEquipment(''); setLevel(''); setMovement(''); setExerciseType(''); setPage(1); };
 
 
-    const pageSize = 24;
+    const pageSize = 12;
     const pages = Math.max(1, Math.ceil(filteredExercises.length / pageSize));
     const currentPage = Math.min(page, pages);
     const visibleExercises = filteredExercises.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -235,7 +235,7 @@ const Exercises: React.FC = () => {
             {isLoading ? (
                 <div>Cargando...</div>
             ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
+                <div className="exercise-grid">
                     {visibleExercises.map((exercise) => (
                         <Card key={exercise.id} title={exercise.nombre}>
                             <Button size="sm" variant="secondary" disabled={!favorites || saving}

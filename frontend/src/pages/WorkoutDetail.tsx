@@ -7,7 +7,8 @@ import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import ExerciseMedia from '../components/ExerciseMedia';
-import RestTimer, {useRestTimer} from '../components/RestTimer';
+import RestTimer from '../components/RestTimer';
+import {useRestTimer} from '../components/useRestTimer';
 import {getEntrenamientoById,getEjercicioById,createRegistro,updateRegistro,deleteRegistro} from '../services/api';
 import type { Entrenamiento, Ejercicio, RegistroEjercicio, SerieEjercicio } from '../types';
 

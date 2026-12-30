@@ -1,18 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { observeClip } from './exercisePlayback';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
-export function exerciseMediaUrl(value?: string): string | undefined {
-    const name = value?.trim();
-    if (!name) return undefined;
-    if (name.startsWith('https://')) {
-        try {
-            const url = new URL(name);
-            if (url.origin === 'https://ik.imagekit.io' && !url.search && !url.hash &&
-                /^\/[A-Za-z0-9_-]+\/fittrack\/exercises\/[A-Za-z0-9_.-]+$/.test(url.pathname)) return url.href;
-        } catch { /* No se muestran URLs arbitrarias. */ }
-        return undefined;
+import { exerciseMediaUrl } from './exerciseMediaUrl';
+
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function subscribe(listener: () => void) {
+    motion.addEventListener('change', listener);
+    return () => motion.removeEventListener('change', listener);
+}
+
+function AnimatedFallback({ src, name, onError }: { src: string; name: string; onError: () => void }) {
+    const reduced = useSyncExternalStore(subscribe, () => motion.matches);
+    const [requested, setRequested] = useState(false);
+    if (reduced && !requested) {
+        return <button type="button" onClick={() => setRequested(true)}>Ver animación de {name}</button>;
     }
-    if (name.includes('/') || name.includes('\\')) return undefined;
-    return `/exercises/${encodeURIComponent(name)}`;
+    return <img src={src} alt={name} loading="lazy" onError={onError} />;
 }
 
 interface Props {
@@ -25,9 +28,6 @@ interface Props {
 export default function ExerciseMedia({ nombre, imagen, video, compact = false }: Props) {
     const [videoFailed, setVideoFailed] = useState(false);
     const [imageFailed, setImageFailed] = useState(false);
-    const [visible, setVisible] = useState(false);
-    const [requested, setRequested] = useState(false);
-    const wrapper = useRef<HTMLDivElement>(null);
     const player = useRef<HTMLVideoElement>(null);
     const videoSrc = exerciseMediaUrl(video);
     const imageSrc = exerciseMediaUrl(imagen);
@@ -35,41 +35,24 @@ export default function ExerciseMedia({ nombre, imagen, video, compact = false }
     const showImage = !!imageSrc && !imageFailed;
 
     useEffect(() => {
-        const element = wrapper.current;
-        if (!element || !showVideo) return;
-        if (!('IntersectionObserver' in window)) {
-            setVisible(true);
-            return;
-        }
-        const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.15 });
-        observer.observe(element);
-        return () => observer.disconnect();
-    }, [showVideo]);
+        const node = player.current;
+        if (node && videoSrc && !videoFailed) return observeClip(node, videoSrc);
+    }, [videoSrc, videoFailed]);
 
-    useEffect(() => {
-        if (!visible && player.current) player.current.pause();
-    }, [visible]);
-
-    if (!showVideo && !showImage) return videoFailed ? <p role="status">No se pudo cargar el vídeo.</p> : null;
-
+    if (!videoSrc && !imageSrc) return null;
+    const animated = showImage && /\.gif$/i.test(imageSrc);
+    const poster = showImage && !animated ? imageSrc : undefined;
     return (
-        <div ref={wrapper} className={compact ? 'exercise-image-container' : undefined} style={compact ? undefined : { marginBottom: '1rem', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: 'rgba(0,0,0,0.03)' }}>
+        <div className={compact ? 'exercise-media exercise-image-container' : 'exercise-media'}>
             {showVideo ? (
-                visible || requested ? <video
-                    ref={player}
-                    src={videoSrc}
-                    poster={showImage ? imageSrc : undefined}
-                    aria-label={`Vídeo de ${nombre}`}
-                    autoPlay={visible && (requested || !window.matchMedia('(prefers-reduced-motion: reduce)').matches)}
+                <video ref={player} poster={poster} aria-label={`Vídeo de ${nombre}`}
                     loop muted playsInline controls preload="metadata"
-                    style={{ width: '100%', maxHeight: '250px', objectFit: 'contain', display: 'block' }}
-                    onError={() => setVideoFailed(true)}
-                /> : <button type="button" onClick={() => setRequested(true)} aria-label={`Ver vídeo de ${nombre}`}
-                    style={{ minHeight: 180, width: '100%', color: 'var(--text)', background: 'var(--surface)' }}>
-                    {showImage && <img src={imageSrc} alt={nombre} loading="lazy" style={{ width: '100%', height: 'auto', maxHeight: '250px', objectFit: 'contain', display: 'block' }} onError={() => setImageFailed(true)} />}
-                    ▶ Ver vídeo
-                </button>
-            ) : <img src={imageSrc} alt={nombre} loading="lazy" style={{ width: '100%', height: 'auto', maxHeight: '250px', objectFit: 'contain', display: 'block' }} onError={() => setImageFailed(true)} />}
+                    onError={() => setVideoFailed(true)} />
+            ) : animated ? (
+                <AnimatedFallback src={imageSrc} name={nombre} onError={() => setImageFailed(true)} />
+            ) : showImage ? (
+                <img src={imageSrc} alt={nombre} loading="lazy" onError={() => setImageFailed(true)} />
+            ) : <span role="status">No se pudo cargar el contenido.</span>}
         </div>
     );
 }
