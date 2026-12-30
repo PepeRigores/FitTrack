@@ -8,7 +8,7 @@ type Clip = {
 const clips = new Map<HTMLVideoElement, Clip>();
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let timer: number | undefined;
-const limit = 2;
+const limit = 1;
 
 function pause(video: HTMLVideoElement, clip: Clip) {
     clip.automatic = false;
@@ -51,7 +51,26 @@ function preferenceChanged() {
     schedule();
 }
 
-export function observeClip(video: HTMLVideoElement, src: string) {
+export function observeClip(video: HTMLVideoElement, src: string, allowAutoplay: boolean) {
+    const load = () => {
+        if (!video.hasAttribute('src')) video.src = src;
+    };
+    let near: IntersectionObserver | undefined;
+    if ('IntersectionObserver' in window) {
+        near = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                load();
+                near?.disconnect();
+            }
+        }, { rootMargin: '180px 0px' });
+        near.observe(video);
+    } else {
+        video.preload = 'none';
+        load();
+    }
+    // Catalog previews are static. Only the modal can play them.
+    if (!allowAutoplay) return () => near?.disconnect();
+
     const clip: Clip = { visible: 0, automatic: false, userPaused: false };
     if (!clips.size) {
         document.addEventListener('scroll', schedule, { passive: true, capture: true });
@@ -60,10 +79,6 @@ export function observeClip(video: HTMLVideoElement, src: string) {
     }
     clips.set(video, clip);
 
-    // Keep the native player and last frame. Only assign the source once near the viewport.
-    const load = () => {
-        if (!video.hasAttribute('src')) video.src = src;
-    };
     const manualPause = () => {
         if (video.paused && clip.visible > 0 && !document.hidden && clip.automatic) {
             clip.userPaused = true;
@@ -72,26 +87,18 @@ export function observeClip(video: HTMLVideoElement, src: string) {
         }
     };
     const playing = () => {
-        if (!clip.automatic) {
-            clip.userPaused = true; // Manual playback must never restart itself.
-            const others = [...clips].filter(([other]) => other !== video && !other.paused)
-                .sort((a, b) => Number(b[1].automatic) - Number(a[1].automatic));
-            while (others.length >= limit) pause(...others.shift()!);
+        if (video.paused) return;
+        if (!clip.automatic) clip.userPaused = true;
+        for (const [other, state] of clips) {
+            if (other !== video && !other.paused) pause(other, state);
         }
     };
     video.addEventListener('pause', manualPause);
     video.addEventListener('play', playing);
     video.addEventListener('focus', load);
 
-    let near: IntersectionObserver | undefined;
     let visibility: IntersectionObserver | undefined;
     if ('IntersectionObserver' in window) {
-        near = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) {
-                load();
-                near?.disconnect();
-            }
-        }, { rootMargin: '220px 0px' });
         visibility = new IntersectionObserver(entries => {
             const entry = entries[entries.length - 1];
             clip.visible = entry.isIntersecting ? entry.intersectionRatio : 0;
@@ -99,11 +106,8 @@ export function observeClip(video: HTMLVideoElement, src: string) {
             if (!clip.visible || (clip.automatic && clip.visible < 0.5)) pause(video, clip);
             schedule();
         }, { threshold: [0, 0.01, 0.5, 0.7, 0.9, 1] });
-        near.observe(video);
+
         visibility.observe(video);
-    } else {
-        video.preload = 'none';
-        load();
     }
     return () => {
         near?.disconnect();

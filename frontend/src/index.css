@@ -342,3 +342,73 @@ button {
   outline: 3px solid #ffda7c !important;
   outline-offset: 3px;
 }
+
+.exercise-media .exercise-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.exercise-media .exercise-play span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  color: #fff;
+  background: #171819eb;
+  border: 1px solid #fff;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exercise-media .exercise-play:hover span { background: #a32a19; }
+.exercise-media .exercise-play:focus-visible { outline: 3px solid #ffda7c; outline-offset: -4px; }
+
+dialog.exercise-viewer[open] {
+  z-index: 10000;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  background: #101112;
+  color: #fff;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: contain;
+}
+
+.exercise-viewer::backdrop { background: #101112; }
+.exercise-viewer header, .exercise-viewer button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exercise-viewer header {
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+.exercise-viewer strong { overflow-wrap: anywhere; }
+.exercise-viewer button {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  color: white;
+  background: #393939;
+  border-radius: 0.5rem;
+}
+
+.exercise-viewer button:focus-visible { outline: 3px solid #ffda7c; }
+.exercise-viewer video { width: 100%; min-height: 0; flex: 1; object-fit: contain; }
+.exercise-viewer p { color: white; text-align: center; }
