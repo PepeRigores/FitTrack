@@ -9,48 +9,9 @@ import Input from '../components/ui/Input';
 import Modal from '../components/ui/Modal';
 import { getFavorites, setFavorite, getEjercicios, createEjercicio, updateEjercicio, deleteEjercicio } from '../services/api';
 import type { Ejercicio } from '../types';
-
-const ExerciseMedia: React.FC<{ exercise: Ejercicio }> = ({ exercise }) => {
-    const [videoFailed, setVideoFailed] = useState(false);
-    const [imageFailed, setImageFailed] = useState(false);
-    const video = exercise.video?.trim();
-    const image = exercise.imagen?.trim();
-    const videoSrc = video ? `/exercises/${encodeURIComponent(video)}` : undefined;
-    const imageSrc = image ? `/exercises/${encodeURIComponent(image)}` : undefined;
-    const showVideo = !!videoSrc && !videoFailed;
-    const showImage = !!imageSrc && !imageFailed;
-
-    if (!showVideo && !showImage) {
-        return videoFailed ? <p role="status">No se pudo cargar el vídeo.</p> : null;
-    }
-
-    return (
-        <div style={{ marginBottom: '1rem', borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: 'rgba(0,0,0,0.03)' }}>
-            {showVideo ? (
-                <video
-                    src={videoSrc}
-                    poster={showImage ? imageSrc : undefined}
-                    aria-label={`Vídeo de ${exercise.nombre}`}
-                    autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
-                    loop
-                    muted
-                    playsInline
-                    controls
-                    preload="metadata"
-                    style={{ width: '100%', maxHeight: '250px', objectFit: 'contain', display: 'block' }}
-                    onError={() => setVideoFailed(true)}
-                />
-            ) : (
-                <img
-                    src={imageSrc}
-                    alt={exercise.nombre}
-                    style={{ width: '100%', height: 'auto', maxHeight: '250px', objectFit: 'contain', display: 'block' }}
-                    onError={() => setImageFailed(true)}
-                />
-            )}
-        </div>
-    );
-};
+import { getExerciseMediaConfig, type ExerciseUploadFiles } from '../services/api';
+import ExerciseMedia from '../components/ExerciseMedia';
+import { isAxiosError } from 'axios';
 
 const Exercises: React.FC = () => {
     const { user } = React.useContext(AuthContext);
@@ -74,6 +35,10 @@ const Exercises: React.FC = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [currentExercise, setCurrentExercise] = useState<Partial<Ejercicio>>({});
     const [isSaving, setIsSaving] = useState(false);
+    const [mediaConfig, setMediaConfig] = useState<{enabled: boolean; image_limit: number; video_limit: number} | null>(null);
+    const [files, setFiles] = useState<ExerciseUploadFiles>({});
+    const [saveError, setSaveError] = useState('');
+    const [page, setPage] = useState(1);
     const [selectingId, setSelectingId] = useState<number | null>(null);
 
     useEffect(() => {
@@ -123,6 +88,11 @@ const Exercises: React.FC = () => {
         [ex.nombre, ex.categoria].some(value => value.toLowerCase().includes(lowerTerm))
     );
 
+    const pageSize = 24;
+    const pages = Math.max(1, Math.ceil(filteredExercises.length / pageSize));
+    const currentPage = Math.min(page, pages);
+    const visibleExercises = filteredExercises.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
     const fetchExercises = async () => {
         try {
             const data = await getEjercicios();
@@ -136,18 +106,21 @@ const Exercises: React.FC = () => {
 
     const handleSave = async (e: React.FormEvent) => {
         e.preventDefault();
+        setSaveError('');
         setIsSaving(true);
         try {
             if (currentExercise.id) {
-                await updateEjercicio(currentExercise.id, currentExercise);
+                await updateEjercicio(currentExercise.id, currentExercise, files);
             } else {
-                await createEjercicio(currentExercise as Omit<Ejercicio, 'id'>);
+                await createEjercicio(currentExercise as Omit<Ejercicio, 'id'>, files);
             }
             await fetchExercises();
             setIsModalOpen(false);
             setCurrentExercise({});
         } catch (error) {
-            console.error('Error saving exercise:', error);
+            const details = isAxiosError(error) ? error.response?.data : null;
+            const messages = details && typeof details === 'object' ? Object.values(details).flat().filter(x => typeof x === 'string').join(' ') : '';
+            setSaveError(messages || 'No se pudo guardar el ejercicio. Inténtalo de nuevo.');
         } finally {
             setIsSaving(false);
         }
@@ -165,6 +138,10 @@ const Exercises: React.FC = () => {
     };
 
     const openModal = (exercise?: Ejercicio) => {
+        setFiles({});
+        setSaveError('');
+        setMediaConfig(null);
+        void getExerciseMediaConfig().then(setMediaConfig).catch(() => setMediaConfig(null));
         setCurrentExercise(exercise || {
             nombre: '',
             categoria: 'Pecho',
@@ -196,15 +173,15 @@ const Exercises: React.FC = () => {
                     <Input
                         placeholder="nombre o categoría..."
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
                         style={{ paddingLeft: '3rem' }}
                     />
                 </div>
             </div>
 
             <div role="group" aria-label="Filtrar ejercicios" style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
-                <Button variant={onlyFavorites ? 'secondary' : 'primary'} aria-pressed={!onlyFavorites} onClick={() => showFavorites(false)}>Todos</Button>
-                <Button variant={onlyFavorites ? 'primary' : 'secondary'} aria-pressed={onlyFavorites} onClick={() => showFavorites(true)}>Favoritos</Button>
+                <Button variant={onlyFavorites ? 'secondary' : 'primary'} aria-pressed={!onlyFavorites} onClick={() => { showFavorites(false); setPage(1); }}>Todos</Button>
+                <Button variant={onlyFavorites ? 'primary' : 'secondary'} aria-pressed={onlyFavorites} onClick={() => { showFavorites(true); setPage(1); }}>Favoritos</Button>
             </div>
             {(failed || writeError) && <p role="alert">No se pudieron sincronizar tus favoritos. Vuelve a intentarlo.</p>}
             {onlyFavorites && favorites && !failed && !isLoading && !filteredExercises.length && <p>No hay favoritos que mostrar.</p>}
@@ -212,7 +189,7 @@ const Exercises: React.FC = () => {
                 <div>Cargando...</div>
             ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
-                    {filteredExercises.map((exercise) => (
+                    {visibleExercises.map((exercise) => (
                         <Card key={exercise.id} title={exercise.nombre}>
                             <Button size="sm" variant="secondary" disabled={!favorites || saving}
                                 aria-pressed={!!favorites?.includes(exercise.id)}
@@ -222,7 +199,7 @@ const Exercises: React.FC = () => {
                                 onClick={() => toggle(exercise.id)}>
                                 {favorites?.includes(exercise.id) ? 'Quitar de favoritos' : 'Añadir a favoritos'}
                             </Button>
-                            <ExerciseMedia key={JSON.stringify([exercise.imagen, exercise.video])} exercise={exercise} />
+                            <ExerciseMedia key={JSON.stringify([exercise.imagen, exercise.video])} nombre={exercise.nombre} imagen={exercise.imagen} video={exercise.video} />
 
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
                                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -279,9 +256,15 @@ const Exercises: React.FC = () => {
                 </div>
             )}
 
+            {pages > 1 && <div role="navigation" aria-label="Páginas de ejercicios" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12, marginTop: 24 }}>
+                <Button variant="secondary" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Anterior</Button>
+                <span>Página {currentPage} de {pages}</span>
+                <Button variant="secondary" disabled={currentPage === pages} onClick={() => setPage(currentPage + 1)}>Siguiente</Button>
+            </div>}
+
             <Modal
                 isOpen={canEdit && isModalOpen}
-                onClose={() => setIsModalOpen(false)}
+                onClose={() => { if (!isSaving) setIsModalOpen(false); }}
                 title={currentExercise.id ? 'Editar Ejercicio' : 'Nuevo Ejercicio'}
             >
                 <form onSubmit={handleSave}>
@@ -365,6 +348,36 @@ const Exercises: React.FC = () => {
                     </div>
 
 
+                    {mediaConfig?.enabled && <div style={{ display: 'grid', gap: 12, marginBottom: 16 }}>
+                        <p style={{ fontSize: '0.85rem', margin: 0 }}>Puedes subir archivos para el catálogo público. Usa únicamente medios que tengas permiso para publicar.</p>
+                        {(['imagen', 'video'] as const).map(field => {
+                            const max = field === 'imagen' ? mediaConfig.image_limit : mediaConfig.video_limit;
+                            return <div key={field}>
+                                <label htmlFor={`archivo-${field}`} style={{ fontWeight: 600, display: 'block', marginBottom: 6 }}>
+                                    {field === 'imagen' ? 'Seleccionar imagen (JPG, PNG, WebP)' : 'Seleccionar vídeo (MP4)'}
+                                </label>
+                                <Input id={`archivo-${field}`} type="file" disabled={isSaving}
+                                    accept={field === 'imagen' ? 'image/jpeg,image/png,image/webp' : 'video/mp4,.mp4'}
+                                    onChange={e => {
+                                        const file = e.target.files?.[0];
+                                        if (file && file.size > max) {
+                                            e.target.value = '';
+                                            setFiles(old => ({ ...old, [field]: undefined }));
+                                            setSaveError(`El archivo supera el límite de ${max / 1024 / 1024} MiB.`);
+                                            return;
+                                        }
+                                        setSaveError('');
+                                        setFiles(old => ({ ...old, [field]: file }));
+                                    }} />
+                                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
+                                    Máximo {max / 1024 / 1024} MiB. Se sube al guardar.
+                                    {currentExercise[field] && !files[field] && ' Ya hay un archivo asociado.'}
+                                </p>
+                            </div>;
+                        })}
+                    </div>}
+                    <details open={!mediaConfig?.enabled}>
+                        <summary style={{ cursor: 'pointer', color: 'var(--text-secondary)', marginBottom: 12 }}>Archivos existentes en el catálogo (opcional)</summary>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                         <div>
                             <Input
@@ -389,9 +402,11 @@ const Exercises: React.FC = () => {
                             </p>
                         </div>
                     </div>
+                    </details>
+                    {saveError && <p role="alert" style={{ color: 'var(--danger)', marginBottom: 12 }}>{saveError}</p>}
 
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem' }}>
-                        <Button type="button" variant="ghost" onClick={() => setIsModalOpen(false)}>
+                        <Button type="button" variant="ghost" disabled={isSaving} onClick={() => setIsModalOpen(false)}>
                             Cancelar
                         </Button>
                         <Button type="submit" isLoading={isSaving}>

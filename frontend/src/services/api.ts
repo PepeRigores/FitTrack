@@ -94,13 +94,38 @@ export const getEjercicioById = async (id: number) => {
     return response.data;
 };
 
-export const createEjercicio = async (data: Omit<Ejercicio, 'id'>) => {
-    const response = await api.post<Ejercicio>('ejercicios/', data);
+export interface ExerciseUploadFiles {
+    imagen?: File;
+    video?: File;
+}
+
+export const getExerciseMediaConfig = async () => {
+    const response = await api.get<{enabled: boolean; image_limit: number; video_limit: number}>('ejercicios/media_config/');
     return response.data;
 };
 
-export const updateEjercicio = async (id: number, data: Partial<Ejercicio>) => {
-    const response = await api.patch<Ejercicio>(`ejercicios/${id}/`, data);
+const exerciseBody = (data: Partial<Ejercicio>, files?: ExerciseUploadFiles) => {
+    if (!files?.imagen && !files?.video) return data;
+    const form = new FormData();
+    for (const key of ['nombre', 'categoria', 'tipo', 'unidad', 'imagen', 'video'] as const) {
+        if (data[key] !== undefined && data[key] !== null) form.append(key, String(data[key]));
+    }
+    if (files.imagen) form.append('imagen_archivo', files.imagen);
+    if (files.video) form.append('video_archivo', files.video);
+    return form;
+};
+
+export const createEjercicio = async (data: Omit<Ejercicio, 'id'>, files?: ExerciseUploadFiles) => {
+    const body = exerciseBody(data, files);
+    const response = await api.post<Ejercicio>('ejercicios/', body,
+        body instanceof FormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : undefined);
+    return response.data;
+};
+
+export const updateEjercicio = async (id: number, data: Partial<Ejercicio>, files?: ExerciseUploadFiles) => {
+    const body = exerciseBody(data, files);
+    const response = await api.patch<Ejercicio>(`ejercicios/${id}/`, body,
+        body instanceof FormData ? { headers: { 'Content-Type': 'multipart/form-data' } } : undefined);
     return response.data;
 };
 

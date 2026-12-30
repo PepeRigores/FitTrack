@@ -33,6 +33,9 @@ if env_file.exists():
 
 SECRET_KEY = os.environ["SECRET_KEY"]
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "").strip()
+# ImageKit: clave privada solo en entorno del servidor.
+IMAGEKIT_PRIVATE_KEY = os.environ.get("IMAGEKIT_PRIVATE_KEY", "").strip()
+IMAGEKIT_URL_ENDPOINT = os.environ.get("IMAGEKIT_URL_ENDPOINT", "").strip()
 
 
 DEBUG = os.environ.get("DEBUG", "False") == "True"

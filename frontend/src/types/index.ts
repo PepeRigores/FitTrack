@@ -20,6 +20,7 @@ export interface RegistroEjercicio {
     ejercicio: number;
     ejercicio_nombre?: string;
     ejercicio_imagen?: string;
+    ejercicio_video?: string;
     ejercicio_unidad?: 'reps' | 'minutos' | 'km';
     series: number;
     cantidad: number;

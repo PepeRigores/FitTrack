@@ -6,6 +6,7 @@ import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import Input from '../components/ui/Input';
 import Modal from '../components/ui/Modal';
+import ExerciseMedia from '../components/ExerciseMedia';
 import {
     getEntrenamientoById,
     getEjercicioById,
@@ -135,17 +136,9 @@ const WorkoutDetail: React.FC = () => {
                 {workout.registros.map((registro) => (
                     <Card key={registro.id}>
                         <div className="exercise-card-content">
-                            {registro.ejercicio_imagen && (
-                                <div className="exercise-image-container">
-                                    <img
-                                        src={`/exercises/${registro.ejercicio_imagen}`}
-                                        alt={registro.ejercicio_nombre}
-                                        onError={(e) => {
-                                            (e.target as HTMLImageElement).parentElement!.style.display = 'none';
-                                        }}
-                                    />
-                                </div>
-                            )}
+                            {(registro.ejercicio_imagen || registro.ejercicio_video) && <ExerciseMedia
+                                key={JSON.stringify([registro.ejercicio_imagen, registro.ejercicio_video])}
+                                compact nombre={registro.ejercicio_nombre || 'Ejercicio'} imagen={registro.ejercicio_imagen} video={registro.ejercicio_video} />}
                             <div className="exercise-info-container">
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start' }}>
                                     <div>

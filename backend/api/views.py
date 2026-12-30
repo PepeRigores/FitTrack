@@ -1,8 +1,9 @@
 from rest_framework import viewsets, permissions, status
 from rest_framework.response import Response
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, action
 from django.db.models.deletion import ProtectedError
 from .models import GoogleIdentity
+from .exercise_media import media_enabled, IMAGE_LIMIT, VIDEO_LIMIT
 from .models import Ejercicio, Entrenamiento, RegistroEjercicio
 from .serializers import (
     EjercicioSerializer,
@@ -43,6 +44,10 @@ class EjercicioViewSet(viewsets.ModelViewSet):
     queryset = Ejercicio.objects.all()
     serializer_class = EjercicioSerializer
     permission_classes = [CatalogPermission]
+
+    @action(detail=False, methods=['get'])
+    def media_config(self, request):
+        return Response({'enabled': media_enabled(), 'image_limit': IMAGE_LIMIT, 'video_limit': VIDEO_LIMIT})
 
     def destroy(self, request, *args, **kwargs):
         try:
