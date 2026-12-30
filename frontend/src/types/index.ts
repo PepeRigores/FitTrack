@@ -12,6 +12,14 @@ export interface Ejercicio {
     unidad: 'reps' | 'minutos' | 'km';
     imagen?: string;
     video?: string;
+    musculo_principal?: string;
+    musculos_secundarios?: string[];
+    equipamiento?: string[];
+    nivel?: string;
+    tipo_movimiento?: string;
+    consejos?: string;
+    catalog_key?: string | null;
+
 }
 
 export interface RegistroEjercicio {

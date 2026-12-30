@@ -107,8 +107,13 @@ export const getExerciseMediaConfig = async () => {
 const exerciseBody = (data: Partial<Ejercicio>, files?: ExerciseUploadFiles) => {
     if (!files?.imagen && !files?.video) return data;
     const form = new FormData();
-    for (const key of ['nombre', 'categoria', 'tipo', 'unidad', 'imagen', 'video'] as const) {
+    for (const key of ['nombre', 'categoria', 'tipo', 'unidad', 'imagen', 'video', 'musculo_principal', 'nivel', 'tipo_movimiento', 'consejos'] as const) {
         if (data[key] !== undefined && data[key] !== null) form.append(key, String(data[key]));
+    }
+    // DRF ListField lee los campos repetidos de FormData.
+    for (const key of ['musculos_secundarios', 'equipamiento'] as const) {
+        data[key]?.forEach(value => form.append(key, value));
+        if (data[key]?.length === 0) form.append(key, '');
     }
     if (files.imagen) form.append('imagen_archivo', files.imagen);
     if (files.video) form.append('video_archivo', files.video);

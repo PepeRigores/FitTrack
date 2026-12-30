@@ -2,9 +2,21 @@ from rest_framework import serializers
 from .models import Ejercicio, Entrenamiento, RegistroEjercicio
 from .exercise_media import validate_image, validate_video, validate_reference, save_media, discard_media
 
+class CatalogListField(serializers.ListField):
+    def get_value(self, dictionary):
+        # HTML multipart no puede representar una lista vacía con campos indexados.
+        if hasattr(dictionary, 'getlist') and dictionary.getlist(self.field_name) == ['']:
+            return []
+        return super().get_value(dictionary)
+
+
 class EjercicioSerializer(serializers.ModelSerializer):
     imagen_archivo = serializers.FileField(write_only=True, required=False, validators=[])
     video_archivo = serializers.FileField(write_only=True, required=False, validators=[])
+    musculos_secundarios = CatalogListField(child=serializers.CharField(max_length=60), required=False, max_length=28)
+    equipamiento = CatalogListField(child=serializers.CharField(max_length=60), required=False, max_length=20)
+    consejos = serializers.CharField(required=False, allow_blank=True, max_length=3500)
+
 
     class Meta:
         model = Ejercicio

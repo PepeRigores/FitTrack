@@ -1,0 +1,3342 @@
+{
+  "source": "https://github.com/namnq/workout-free-videos/tree/v2.2.0",
+  "license": "CC0-1.0",
+  "records": [
+    {
+      "key": "gymplan:dumbbell-bench-press",
+      "aliases": [
+        "Press banca mancuernas"
+      ],
+      "video_path": "media/video/dumbbell-bench-press.mp4",
+      "bytes": 535961,
+      "sha256": "4a672966883d6720d51e95463ea0d2ea3f21aa4446ce3577dfd51e223f176dc9",
+      "fields": {
+        "nombre": "Press de banca con mancuernas",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Empuja desde el centro del pecho con las muñecas sobre los codos\nMantén los omóplatos pegados al banco\nBaja en dos segundos y empuja sin rebotar"
+      }
+    },
+    {
+      "key": "gymplan:incline-bench-press",
+      "aliases": [],
+      "video_path": "media/video/incline-bench-press.mp4",
+      "bytes": 491230,
+      "sha256": "862c4522582458244eaf207eb931fbd5e4f237f41f9f4842be80e11b667d85b4",
+      "fields": {
+        "nombre": "Press de banca inclinado",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Deltoides",
+          "Tríceps"
+        ],
+        "equipamiento": [
+          "Barra",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Ajusta el banco a 30 o 45 grados\nToca la parte alta del pecho con la barra\nEmpuja la barra hacia arriba y ligeramente hacia atrás"
+      }
+    },
+    {
+      "key": "gymplan:exercise-ball-dumbbell-bench-press",
+      "aliases": [],
+      "video_path": "media/video/exercise-ball-dumbbell-bench-press.mp4",
+      "bytes": 590257,
+      "sha256": "ea22859352c10c6d9eb9de31986dafd46989e15023e0faa5fb0aebae65abc1b1",
+      "fields": {
+        "nombre": "Press con mancuernas sobre fitball",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Abdominales",
+          "Tríceps"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Fitball"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya la cabeza y la espalda alta en el balón, caderas niveladas\nAprieta los glúteos para mantener un puente plano\nEmpuja las mancuernas hacia arriba sobre el pecho"
+      }
+    },
+    {
+      "key": "gymplan:chest-dip",
+      "aliases": [],
+      "video_path": "media/video/chest-dip.mp4",
+      "bytes": 503569,
+      "sha256": "0996d992fec2fd8cb5ca48155a78118d72bc0dbec3cdd59a60a531faf5f303fd",
+      "fields": {
+        "nombre": "Fondos para pecho",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Paralelas"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Inclina ligeramente el torso hacia delante\nBaja hasta que los hombros queden justo por debajo de los codos\nSube sin bloquear los codos con fuerza"
+      }
+    },
+    {
+      "key": "gymplan:barbell-bench-press",
+      "aliases": [
+        "Press banca barra"
+      ],
+      "video_path": "media/video/barbell-bench-press.mp4",
+      "bytes": 413322,
+      "sha256": "2f0a6b3de577c7dddebfd961cc5adc0830e0075139e1d9712baedfb837cb137d",
+      "fields": {
+        "nombre": "Press de banca con barra",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Barra",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya bien los pies y mantén los omóplatos pegados al banco\nBaja la barra con control hasta el centro del pecho\nEmpuja hacia arriba sin rebotar en el pecho"
+      }
+    },
+    {
+      "key": "gymplan:push-up",
+      "aliases": [],
+      "video_path": "media/video/push-up.mp4",
+      "bytes": 454253,
+      "sha256": "ca962fe49ade5e3da1bcb4753c1cc477eecedec94acfad5fd20b8bab0f8d23a7",
+      "fields": {
+        "nombre": "Flexiones",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Deltoides",
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Mantén una línea recta de cabeza a talones con el core firme\nBaja el pecho con los codos a unos 45 grados del torso\nEmpuja con las palmas hasta extender los brazos por completo"
+      }
+    },
+    {
+      "key": "gymplan:pec-dec",
+      "aliases": [],
+      "video_path": "media/video/pec-dec.mp4",
+      "bytes": 443061,
+      "sha256": "eab821cb993f91877c6c13b720b0caac3277483c32e827dd0a2f75119f705537",
+      "fields": {
+        "nombre": "Aperturas en máquina Pec Deck",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ajusta el asiento para alinear los agarres con el centro del pecho\nMantén una ligera flexión en los codos al juntar los brazos\nAprieta el pecho un segundo y vuelve a abrir con control"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-flys",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-flys.mp4",
+      "bytes": 430524,
+      "sha256": "4f975e1e0f79a0eae5aed5537d7b96c50a80b4145ba606122fe3e42dabf9788c",
+      "fields": {
+        "nombre": "Aperturas con mancuernas",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Acuéstate plano con omóplatos retraídos y mancuernas arriba sobre el pecho\nMantén los codos ligeramente flexionados al abrir los brazos hasta la altura del pecho\nAprieta el pecho para subir las mancuernas en arco sin chocarlas"
+      }
+    },
+    {
+      "key": "gymplan:incline-dumbbell-bench-press",
+      "aliases": [],
+      "video_path": "media/video/incline-dumbbell-bench-press.mp4",
+      "bytes": 351295,
+      "sha256": "1918083b311ee0bf1d61c4d8c1faae086048bd277fef52882eba2edf1b894ff7",
+      "fields": {
+        "nombre": "Press inclinado con mancuernas",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Deltoides",
+          "Tríceps"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Recuéstate en un banco inclinado con pies firmes y mancuernas sobre el pecho alto\nBaja las mancuernas con control hasta que los agarres lleguen al nivel del pecho\nEmpuja hacia arriba con fluidez contrayendo la parte superior del pecho"
+      }
+    },
+    {
+      "key": "gymplan:cable-crossovers-bent-over",
+      "aliases": [],
+      "video_path": "media/video/cable-crossovers-bent-over.mp4",
+      "bytes": 378862,
+      "sha256": "b87b1b3c4161d05eb769549ec8a6460160c0e6a067af5de8507f0cea218efa55",
+      "fields": {
+        "nombre": "Cruce de poleas",
+        "categoria": "Pecho",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Pectorales",
+        "musculos_secundarios": [
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Coloca ambas poleas altas, sujeta los agarres y da un paso al frente en postura escalonada\nMantén los codos ligeramente flexionados y abre los brazos para estirar el pecho\nLleva los agarres abajo y al centro frente al ombligo apretando los pectorales"
+      }
+    },
+    {
+      "key": "gymplan:military-press",
+      "aliases": [
+        "Press militar barra"
+      ],
+      "video_path": "media/video/military-press.mp4",
+      "bytes": 570359,
+      "sha256": "58ea0205a5fa98cd3d5ecb9dc5f1d8ec198a7b5336b505918a0ae4f7df3d1320",
+      "fields": {
+        "nombre": "Press militar",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Activa el abdomen y aprieta los glúteos antes de cada repetición\nEmpuja en línea recta pasando por delante de la cara\nTermina con los bíceps junto a las orejas"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-lateral-raise",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-lateral-raise.mp4",
+      "bytes": 317798,
+      "sha256": "a9add5a9e8d0aaa4b5667bc11e3422c802a3a35942011de18cfd04b37d1f3e18",
+      "fields": {
+        "nombre": "Elevaciones laterales con mancuernas",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Codos con una ligera flexión\nSube hasta la altura de los hombros, guiando con los codos\nBaja despacio, sin balancearte"
+      }
+    },
+    {
+      "key": "gymplan:bent-over-low-pulley-rear-delt-fly",
+      "aliases": [],
+      "video_path": "media/video/bent-over-low-pulley-rear-delt-fly.mp4",
+      "bytes": 630185,
+      "sha256": "70a0424e11f617fec9e10404f009c600210b77168f5a46a0db5f3f91262bf3dd",
+      "fields": {
+        "nombre": "Pájaros en polea",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Inclínate hacia delante con la espalda recta\nAbre los brazos en un arco amplio\nHaz una pausa cuando las manos lleguen a la línea de los hombros"
+      }
+    },
+    {
+      "key": "gymplan:seated-arnold-press",
+      "aliases": [],
+      "video_path": "media/video/seated-arnold-press.mp4",
+      "bytes": 467885,
+      "sha256": "f4db3ae0da627ecf7130e4fdb026d04464b2981456ac366c498f3fa73eeb0006",
+      "fields": {
+        "nombre": "Press Arnold sentado",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Empieza con las mancuernas a la altura de los hombros, palmas hacia ti\nGira las palmas hacia adelante con fluidez al empujar hacia arriba\nInvierte la rotación lentamente al bajar al inicio"
+      }
+    },
+    {
+      "key": "gymplan:cable-face-pull",
+      "aliases": [],
+      "video_path": "media/video/cable-face-pull.mp4",
+      "bytes": 615686,
+      "sha256": "de7c3b05146ac0042ea0d6786bea7aff06215c1580a82dfb64fc887e9b0948a0",
+      "fields": {
+        "nombre": "Face Pull en polea",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Espalda alta",
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Adopta una postura escalonada con brazos estirados y agarre prono en la cuerda\nTira de la cuerda hacia la cara manteniendo los codos altos\nPausa apretando los omóplatos y regresa lentamente con control"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-front-raise",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-front-raise.mp4",
+      "bytes": 226708,
+      "sha256": "a2be213665391bac98160f393eeb22001e630615106b1d64707c4a817f1de26b",
+      "fields": {
+        "nombre": "Elevación frontal con mancuernas",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido con las mancuernas delante de los muslos\nSube los brazos hasta la altura de los hombros con codos ligeramente flexionados\nBaja despacio sin balancear el torso"
+      }
+    },
+    {
+      "key": "gymplan:two-arm-cable-lateral-raise",
+      "aliases": [],
+      "video_path": "media/video/two-arm-cable-lateral-raise.mp4",
+      "bytes": 300973,
+      "sha256": "bbe5565fdfdc1be0b6a13156f505d6cfc74abea133d6aec0bba8964be95d983e",
+      "fields": {
+        "nombre": "Elevación lateral en polea",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido entre poleas bajas cruzando los brazos para agarrar los mangos contrarios\nSube ambos brazos a los lados en arco suave hasta la altura de los hombros\nPausa brevemente arriba y baja despacio manteniendo tensión constante"
+      }
+    },
+    {
+      "key": "gymplan:seated-dumbbell-press",
+      "aliases": [],
+      "video_path": "media/video/seated-dumbbell-press.mp4",
+      "bytes": 311931,
+      "sha256": "3e263e993c217d4b4ca38667e6b2eb407f3334827933532766053e347cf5cb8a",
+      "fields": {
+        "nombre": "Press militar sentado con mancuernas",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides",
+        "musculos_secundarios": [
+          "Tríceps",
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Siéntate erguido en un banco a 90 grados con mancuernas a altura de hombros y palmas al frente\nEmpuja las mancuernas arriba con fluidez hasta extender los brazos\nBaja con control hasta que los codos queden cerca de 90 grados"
+      }
+    },
+    {
+      "key": "gymplan:machine-reverse-fly",
+      "aliases": [],
+      "video_path": "media/video/machine-reverse-fly.mp4",
+      "bytes": 526678,
+      "sha256": "096573d56c66719f43959edf49d1bd4f341938824ca9ebd16ffa9d9f0608f4d0",
+      "fields": {
+        "nombre": "Pájaros en máquina",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides posteriores",
+        "musculos_secundarios": [
+          "Espalda alta",
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Siéntate frente al apoyo con los agarres a la altura de los hombros\nAbre los brazos en arco amplio con una ligera flexión de codos\nPausa apretando el deltoides posterior y regresa con control"
+      }
+    },
+    {
+      "key": "gymplan:bent-over-dumbbell-reverse-fly",
+      "aliases": [],
+      "video_path": "media/video/bent-over-dumbbell-reverse-fly.mp4",
+      "bytes": 326201,
+      "sha256": "aff2bd08d4cb687f3e4f1918c8196b983d72cac1c8b33abe46c7d6ab0dc06b32",
+      "fields": {
+        "nombre": "Pájaros inclinados con mancuernas",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides posteriores",
+        "musculos_secundarios": [
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Inclínate desde la cadera con espalda recta y rodillas suaves\nEleva las mancuernas hacia los lados guiando con los codos\nBaja lentamente sin balancear el torso"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-reverse-fly-on-incline-bench",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-reverse-fly-on-incline-bench.mp4",
+      "bytes": 257009,
+      "sha256": "3d71456f0c94b9ce46eb9b8b9074cd957f4afbd3482db66bb83ef55e13b5bd68",
+      "fields": {
+        "nombre": "Pájaros en banco inclinado con mancuernas",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Deltoides posteriores",
+        "musculos_secundarios": [
+          "Espalda alta",
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Apoya el pecho en un banco inclinado a 30-45 grados con brazos colgando\nAbre las mancuernas hasta la línea de los hombros sin despegar el pecho\nPausa brevemente arriba y baja con control"
+      }
+    },
+    {
+      "key": "gymplan:cable-external-rotation",
+      "aliases": [],
+      "video_path": "media/video/cable-external-rotation.mp4",
+      "bytes": 574595,
+      "sha256": "7fc7e0f6e93ac0522c5640c1891ad34b1e85f34040f187ad539f853532095af1",
+      "fields": {
+        "nombre": "Rotación externa en polea",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Manguito rotador",
+        "musculos_secundarios": [
+          "Deltoides posteriores"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Coloca la polea a la altura del codo y pega el codo al costado\nGira el antebrazo hacia afuera con fluidez alejándolo del abdomen\nControla el regreso sin dejar que el hombro se adelante"
+      }
+    },
+    {
+      "key": "gymplan:cable-internal-rotation",
+      "aliases": [],
+      "video_path": "media/video/cable-internal-rotation.mp4",
+      "bytes": 326222,
+      "sha256": "a75fe76d627a2ce2e58f384a44e18884ce3f4d24fc093a57ae526ab5fe2454b4",
+      "fields": {
+        "nombre": "Rotación interna en polea",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Manguito rotador",
+        "musculos_secundarios": [
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Colócate de lado con el brazo de trabajo cerca de la polea, codo a 90 grados\nMantén el codo pegado a las costillas y gira la mano hacia el abdomen\nRegresa con control hasta el ángulo inicial"
+      }
+    },
+    {
+      "key": "gymplan:bench-supported-dumbbell-external-rotation",
+      "aliases": [],
+      "video_path": "media/video/bench-supported-dumbbell-external-rotation.mp4",
+      "bytes": 443139,
+      "sha256": "276045046ad8ef47db0582562ec1f4293dcf759f582f59ef8c36d83db48a916f",
+      "fields": {
+        "nombre": "Rotación externa con mancuerna apoyado en banco",
+        "categoria": "Hombros",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Manguito rotador",
+        "musculos_secundarios": [
+          "Deltoides posteriores"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte de pie detrás de un banco vertical y apoya el codo sobre el respaldo\nEmpieza con el antebrazo paralelo al cuerpo y rota hacia arriba hasta casi vertical\nBaja la mancuerna lentamente bajo estricto control"
+      }
+    },
+    {
+      "key": "gymplan:close-grip-bench-press",
+      "aliases": [],
+      "video_path": "media/video/close-grip-bench-press.mp4",
+      "bytes": 544845,
+      "sha256": "8fd6eebecac7baf42150feb653f76e74aa1b638a6eec74b991dac77a2a237217",
+      "fields": {
+        "nombre": "Press de banca con agarre cerrado",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [
+          "Pectorales"
+        ],
+        "equipamiento": [
+          "Barra",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Manos a la anchura de los hombros\nMantén los codos pegados al cuerpo\nToca la parte baja del pecho y empuja hasta extender"
+      }
+    },
+    {
+      "key": "gymplan:ez-bar-skullcrusher",
+      "aliases": [],
+      "video_path": "media/video/ez-bar-skullcrusher.mp4",
+      "bytes": 580309,
+      "sha256": "b921addf1f8e8417f7b62b4c8c47ca45b13edaaa34269429a7407902bb888ad1",
+      "fields": {
+        "nombre": "Rompecráneos con barra Z",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Barra Z",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Los brazos se mantienen verticales\nBaja la barra hacia la frente\nExtiende solo con los codos"
+      }
+    },
+    {
+      "key": "gymplan:weighted-tricep-dips",
+      "aliases": [],
+      "video_path": "media/video/weighted-tricep-dips.mp4",
+      "bytes": 349698,
+      "sha256": "3e25a2d9d5f7239b8aff969e3acebfcfd29e17192e7ef13ca1b50fbb4d8798ff",
+      "fields": {
+        "nombre": "Fondos de tríceps con lastre",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [
+          "Pectorales"
+        ],
+        "equipamiento": [
+          "Paralelas"
+        ],
+        "nivel": "Avanzado",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Mantén el torso erguido\nBaja hasta un ángulo de codos de 90 grados\nSube y extiende por completo los tríceps"
+      }
+    },
+    {
+      "key": "gymplan:cable-tricep-extension-with-v-bar",
+      "aliases": [],
+      "video_path": "media/video/cable-tricep-extension-with-v-bar.mp4",
+      "bytes": 494811,
+      "sha256": "a7a3a90900cd982de26ca8fd1d2c149128800100ee501665909da4be922a2ebc",
+      "fields": {
+        "nombre": "Extensión de tríceps en polea con barra en V",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Pega los codos a las costillas e inclínate ligeramente desde la cadera\nEmpuja la barra en V hacia abajo hasta casi extender por completo los codos\nControla el regreso suavemente hasta el ángulo inicial"
+      }
+    },
+    {
+      "key": "gymplan:two-arm-dumbbell-extension",
+      "aliases": [],
+      "video_path": "media/video/two-arm-dumbbell-extension.mp4",
+      "bytes": 301915,
+      "sha256": "e520632ae9f6ed6e3955badf6a4f4d125b33da962ce137a2080889546a9f82d4",
+      "fields": {
+        "nombre": "Extensión de tríceps sobre la cabeza con mancuerna",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Sujeta el disco superior de una mancuerna sobre la cabeza con ambas manos\nMantén los brazos verticales y los codos apuntando al frente\nBaja detrás de la cabeza para estirar bien y extiende con control"
+      }
+    },
+    {
+      "key": "gymplan:tricep-bench-dip",
+      "aliases": [],
+      "video_path": "media/video/tricep-bench-dip.mp4",
+      "bytes": 180688,
+      "sha256": "2bc5138d43ab168e6376f3b67678be615a945f58083d923cdef6b0d8b298db8a",
+      "fields": {
+        "nombre": "Fondos en banco",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya manos al ancho de hombros en el borde con talones elevados y espalda cerca\nBaja despacio hasta alinear codos y hombros sin encogerlos\nSube apretando los tríceps sin bloquear los codos arriba"
+      }
+    },
+    {
+      "key": "gymplan:one-arm-cable-extension",
+      "aliases": [],
+      "video_path": "media/video/one-arm-cable-extension.mp4",
+      "bytes": 251391,
+      "sha256": "493d1f2587bbb45bc373c6c6bef04838c81e0e5bb5569725c4bb05c245ba0ef7",
+      "fields": {
+        "nombre": "Extensión de tríceps en polea a un brazo",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte frente a la polea alta con agarre prono en un mango y codo pegado al costado\nExtiende el antebrazo hacia abajo hasta contraer por completo el tríceps\nPausa brevemente abajo y regresa lentamente con control"
+      }
+    },
+    {
+      "key": "gymplan:tricep-kickback",
+      "aliases": [],
+      "video_path": "media/video/tricep-kickback.mp4",
+      "bytes": 210278,
+      "sha256": "f81d3c1c927696b5f55e66a2992f5d8519d98378a6edd27315a86fa1fa6991a9",
+      "fields": {
+        "nombre": "Patada de tríceps con mancuerna",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tríceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Apoya rodilla y mano en un banco manteniendo el brazo de trabajo pegado y paralelo al torso\nExtiende solo el codo llevando la mancuerna atrás hasta estirar el brazo\nPausa apretando el tríceps y baja con control a 90 grados"
+      }
+    },
+    {
+      "key": "gymplan:standing-barbell-curl",
+      "aliases": [
+        "Curl bíceps barra"
+      ],
+      "video_path": "media/video/standing-barbell-curl.mp4",
+      "bytes": 410834,
+      "sha256": "f4b18a0452de7b5fc10fe7fc8dd73ccda67204bd0bab788aef3bfcafe5f2b182",
+      "fields": {
+        "nombre": "Curl de bíceps con barra de pie",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Los codos se quedan pegados a los costados\nSube la barra sin inclinarte hacia atrás\nBaja hasta la extensión completa"
+      }
+    },
+    {
+      "key": "gymplan:incline-dumbbell-curl",
+      "aliases": [],
+      "video_path": "media/video/incline-dumbbell-curl.mp4",
+      "bytes": 568802,
+      "sha256": "515edca026978f7305e566403a578d19a203712fe2ac4e6c8fde4a9b8ef07e22",
+      "fields": {
+        "nombre": "Curl con mancuernas en banco inclinado",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Deja los brazos colgando rectos por detrás del torso\nHaz el curl sin mover los codos\nAprieta arriba y baja despacio"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-hammer-preacher-curl",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-hammer-preacher-curl.mp4",
+      "bytes": 685184,
+      "sha256": "8312c3981a89228e6d3632be292dde90e8c53be68249c6dce313a05a5f37754d",
+      "fields": {
+        "nombre": "Curl martillo en banco predicador",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Agarre neutro, pulgar arriba\nAxila bien apoyada en el cojín\nDetente justo antes de la vertical arriba"
+      }
+    },
+    {
+      "key": "gymplan:standing-hammer-curl",
+      "aliases": [],
+      "video_path": "media/video/standing-hammer-curl.mp4",
+      "bytes": 268462,
+      "sha256": "f90a9a3afe400bb1a303244763a9ad49a933848c07ebb2f44303a4762594a97d",
+      "fields": {
+        "nombre": "Curl martillo de pie",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Sujeta las mancuernas con agarre neutro, palmas enfrentadas\nMantén los codos pegados a los costados al subir\nBaja con control hasta estirar los brazos por completo"
+      }
+    },
+    {
+      "key": "gymplan:ez-bar-preacher-curl",
+      "aliases": [],
+      "video_path": "media/video/ez-bar-preacher-curl.mp4",
+      "bytes": 255007,
+      "sha256": "b6dd7b2640f636abd69620c67ff98852e3ed8ac368b29151914578f6d498d662",
+      "fields": {
+        "nombre": "Curl predicador con barra Z",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Barra Z",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Apoya los brazos planos sobre el banco predicador, axilas ajustadas\nSube la barra con fluidez y aprieta los bíceps arriba\nBaja lentamente sin bloquear bruscamente los codos"
+      }
+    },
+    {
+      "key": "gymplan:cable-curl",
+      "aliases": [],
+      "video_path": "media/video/cable-curl.mp4",
+      "bytes": 208406,
+      "sha256": "784f3bc1c6a2f1f3c95f0cc32dac382bcb29885a0d4659f22e383e6eb17d130f",
+      "fields": {
+        "nombre": "Curl de bíceps en polea baja",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte de frente a la polea baja con los pies al ancho de los hombros\nMantén los codos pegados a los costados y sube con fluidez hacia los hombros\nAprieta los bíceps arriba y baja lentamente con tensión constante"
+      }
+    },
+    {
+      "key": "gymplan:alternating-standing-dumbbell-curl",
+      "aliases": [
+        "Curl bíceps alterno"
+      ],
+      "video_path": "media/video/alternating-standing-dumbbell-curl.mp4",
+      "bytes": 211959,
+      "sha256": "0465b43c0d93f74cb0428bdff85ad026471d08939a388dd43942b98ee482b4dd",
+      "fields": {
+        "nombre": "Curl alterno con mancuernas de pie",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido con las mancuernas a los lados y palmas hacia arriba\nSube una mancuerna hacia el hombro manteniendo el codo quieto\nAprieta el bíceps arriba, baja con control y alterna los brazos"
+      }
+    },
+    {
+      "key": "gymplan:concentration-curl",
+      "aliases": [],
+      "video_path": "media/video/concentration-curl.mp4",
+      "bytes": 285341,
+      "sha256": "8ce4282a35987420098402610b27774f364bf76465359010a6fe0a65754ac6b0",
+      "fields": {
+        "nombre": "Curl concentrado",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Bíceps",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Siéntate en un banco, inclínate y apoya el codo de trabajo contra el muslo interno\nSube la mancuerna suavemente hacia el hombro con la palma hacia arriba\nAprieta fuerte arriba y baja lentamente hasta la extensión completa"
+      }
+    },
+    {
+      "key": "gymplan:seated-barbell-wrist-curl",
+      "aliases": [],
+      "video_path": "media/video/seated-barbell-wrist-curl.mp4",
+      "bytes": 495081,
+      "sha256": "023ac9098f1ba04b0266954904ff5311bfa121a0530973e87d956856703c719b",
+      "fields": {
+        "nombre": "Curl de muñeca sentado",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Antebrazos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Barra",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Antebrazos apoyados en los muslos, palmas hacia arriba\nDeja rodar la barra hasta las yemas de los dedos\nFlexiona las muñecas hacia arriba y aprieta"
+      }
+    },
+    {
+      "key": "gymplan:reverse-grip-barbell-curl",
+      "aliases": [],
+      "video_path": "media/video/reverse-grip-barbell-curl.mp4",
+      "bytes": 370334,
+      "sha256": "e3b63ede814c7ca0ff6fd2d298741321212b222c9fac2021d1abcd5b74609ad8",
+      "fields": {
+        "nombre": "Curl inverso con barra Z",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Antebrazos",
+        "musculos_secundarios": [
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Barra Z"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Agarre por encima en la parte angulada de la barra\nMantén las muñecas neutras al subir\nBaja de forma controlada"
+      }
+    },
+    {
+      "key": "gymplan:plate-pinch-carry",
+      "aliases": [],
+      "video_path": "media/video/plate-pinch-carry.mp4",
+      "bytes": 847319,
+      "sha256": "75f5420784ee68271090d8b997dc821515f0cd9bbdd8af9396114c5e82f30270",
+      "fields": {
+        "nombre": "Paseo del granjero con discos",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Antebrazos",
+        "musculos_secundarios": [
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Discos"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Agarra dos discos en pinza con el lado liso hacia fuera\nCamina erguido con pasos cortos\nSuéltalos antes de que falle el agarre"
+      }
+    },
+    {
+      "key": "gymplan:farmers-walk",
+      "aliases": [],
+      "video_path": "media/video/farmers-walk.mp4",
+      "bytes": 727110,
+      "sha256": "469d4731aac5046ee4d9c3a9a71b6338f1f1065139e55519b5cdd54b10bda976",
+      "fields": {
+        "nombre": "Paseo del granjero con mancuernas",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Antebrazos",
+        "musculos_secundarios": [
+          "Trapecios",
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Agarra firme las mancuernas a los lados con los hombros abajo y atrás\nCamina erguido con pasos cortos y controlados, core firme\nEvita que las mancuernas se balanceen o golpeen las piernas"
+      }
+    },
+    {
+      "key": "gymplan:reverse-barbell-wrist-curl",
+      "aliases": [],
+      "video_path": "media/video/reverse-barbell-wrist-curl.mp4",
+      "bytes": 215872,
+      "sha256": "ee93c170f76cda9752dfc64ecb41c9b7b2ca3c0f2503ae45cff508d6187e2314",
+      "fields": {
+        "nombre": "Curl de muñeca inverso con barra",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Antebrazos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Barra",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Apoya los antebrazos sobre los muslos con las palmas hacia abajo\nExtiende las muñecas hacia arriba todo lo que resulte cómodo\nBaja la barra lentamente de vuelta a la flexión completa"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-wrist-curl",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-wrist-curl.mp4",
+      "bytes": 339711,
+      "sha256": "4951f1e3b61583802c2a867af1d0114a0792bf92b4f56c4f3b338a2fc00ac02d",
+      "fields": {
+        "nombre": "Curl de muñeca sentado con mancuernas",
+        "categoria": "Brazos",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Antebrazos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Apoya los antebrazos en los muslos con palmas arriba y muñecas libres\nDeja bajar las mancuernas hacia los dedos con control\nFlexiona las muñecas hacia arriba y aprieta los antebrazos"
+      }
+    },
+    {
+      "key": "gymplan:barbell-shrug",
+      "aliases": [],
+      "video_path": "media/video/barbell-shrug.mp4",
+      "bytes": 361259,
+      "sha256": "af3f75530fcbc75d97529a03b2bfeff3729abfb9046752f1a712d848997e046f",
+      "fields": {
+        "nombre": "Encogimientos con barra",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Trapecios",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "De pie, con los brazos estirados\nSube los hombros hacia las orejas\nMantén un segundo, sin hacer círculos"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-shrug",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-shrug.mp4",
+      "bytes": 395334,
+      "sha256": "10a75b59e6f8a6fabe17a3d6541da6e252c22edfe266ccaf6765f5e40215d8fb",
+      "fields": {
+        "nombre": "Encogimientos con mancuernas",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Trapecios",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Mancuernas a los lados, agarre neutro\nEncoge los hombros en línea recta hacia arriba\nBaja hasta estirar por completo"
+      }
+    },
+    {
+      "key": "gymplan:barbell-upright-row",
+      "aliases": [
+        "Remo alto barra"
+      ],
+      "video_path": "media/video/barbell-upright-row.mp4",
+      "bytes": 303755,
+      "sha256": "1517a93fbd1233cbe3391f12d341728a364ad90985231e5ad3c49e69209ce51b",
+      "fields": {
+        "nombre": "Remo al mentón con barra",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Trapecios",
+        "musculos_secundarios": [
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Agarre un poco más ancho que los hombros\nSube la barra guiando con los codos\nDetente a la altura del pecho bajo"
+      }
+    },
+    {
+      "key": "gymplan:cable-shrug",
+      "aliases": [],
+      "video_path": "media/video/cable-shrug.mp4",
+      "bytes": 332890,
+      "sha256": "ec4f3203f1129311c1103ea657b306710be47f3105aeff896aaf1d6fc5ea83a0",
+      "fields": {
+        "nombre": "Encogimientos en polea",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Trapecios",
+        "musculos_secundarios": [
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido sujetando un agarre de polea baja en cada mano, brazos rectos\nEleva los hombros recto hacia las orejas sin doblar los codos\nAprieta fuerte arriba y baja lentamente hasta estirar por completo"
+      }
+    },
+    {
+      "key": "gymplan:machine-shrug",
+      "aliases": [],
+      "video_path": "media/video/machine-shrug.mp4",
+      "bytes": 310469,
+      "sha256": "025015ce37753fd1480eb316be1d84f21e4121fd58ca9340dab1b229cb540b05",
+      "fields": {
+        "nombre": "Encogimientos en máquina",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Trapecios",
+        "musculos_secundarios": [
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido sujetando con firmeza los agarres neutros\nEleva los hombros en línea recta hacia arriba sin rotarlos\nPausa arriba y baja lentamente hasta estirar del todo"
+      }
+    },
+    {
+      "key": "gymplan:behind-the-back-barbell-shrug",
+      "aliases": [],
+      "video_path": "media/video/behind-the-back-barbell-shrug.mp4",
+      "bytes": 292361,
+      "sha256": "e1fb9dcb14fcf7eb95230ed86c09fbe2d15c516b0776ccd8caa6a8e78876a767",
+      "fields": {
+        "nombre": "Encogimientos con barra tras la espalda",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Trapecios",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Sujeta la barra detrás de los glúteos al ancho de los hombros\nEleva los hombros recto hacia arriba manteniendo los brazos estirados\nSostén un segundo arriba y baja con control"
+      }
+    },
+    {
+      "key": "gymplan:seated-cable-row",
+      "aliases": [],
+      "video_path": "media/video/seated-cable-row.mp4",
+      "bytes": 432526,
+      "sha256": "855c11d0f0d9ed68ee342208832d94c93e40f9ed9f799fcc86812cef38ad28ef",
+      "fields": {
+        "nombre": "Remo sentado en polea",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Siéntate erguido con una ligera flexión de rodillas\nTira del agarre hacia las costillas inferiores\nDeja que los omóplatos avancen al volver"
+      }
+    },
+    {
+      "key": "gymplan:machine-t-bar-row",
+      "aliases": [],
+      "video_path": "media/video/machine-t-bar-row.mp4",
+      "bytes": 529219,
+      "sha256": "f9d7e7011fc842dd6cdf97cbb96764370a2545ed170fdf83d631fb8c0b5c61cf",
+      "fields": {
+        "nombre": "Remo en T con apoyo de pecho",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "El pecho se queda apoyado en el cojín\nLleva los codos hacia atrás pasando el torso\nPausa y aprieta los omóplatos"
+      }
+    },
+    {
+      "key": "gymplan:bent-over-row",
+      "aliases": [],
+      "video_path": "media/video/bent-over-row.mp4",
+      "bytes": 531910,
+      "sha256": "bc4a8c75c6a3896f7206dcc12b9c31059f3a5c697d135a6b917bdd78636a0157",
+      "fields": {
+        "nombre": "Remo con barra inclinado",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Inclínate unos 45 grados con la espalda recta\nRema la barra hacia el ombligo\nBaja sin perder la inclinación"
+      }
+    },
+    {
+      "key": "gymplan:chest-supported-dumbbell-row",
+      "aliases": [],
+      "video_path": "media/video/chest-supported-dumbbell-row.mp4",
+      "bytes": 369461,
+      "sha256": "4e6df37eb4caad810ec4594e75193c00ee6f3e7bcd1549f3962b30cd9bc4f8a6",
+      "fields": {
+        "nombre": "Remo con mancuernas con apoyo en pecho",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya el pecho en un banco inclinado con los brazos colgando\nRema las mancuernas hacia las caderas llevando los codos atrás\nJunta los omóplatos arriba y baja lentamente"
+      }
+    },
+    {
+      "key": "gymplan:high-inverted-row",
+      "aliases": [
+        "Remo invertido"
+      ],
+      "video_path": "media/video/high-inverted-row.mp4",
+      "bytes": 308009,
+      "sha256": "eb079422e93040573ab88b391741e758006fc682bc9412c7345709146a0b6e90",
+      "fields": {
+        "nombre": "Remo invertido",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Cuélgate bajo una barra fija manteniendo el cuerpo recto\nLleva el pecho hasta la barra apretando la espalda alta\nBaja con control sin dejar caer las caderas"
+      }
+    },
+    {
+      "key": "gymplan:pendlay-row",
+      "aliases": [],
+      "video_path": "media/video/pendlay-row.mp4",
+      "bytes": 381558,
+      "sha256": "c9411897cf43581ea0f216534d223a085361e481bd367a67a9e331b53ffa0c41",
+      "fields": {
+        "nombre": "Remo Pendlay",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Inclina el torso casi paralelo al suelo con la espalda recta\nTira de la barra con explosividad desde el suelo hacia el ombligo\nApoya la barra completamente en el suelo antes de cada repetición"
+      }
+    },
+    {
+      "key": "gymplan:tripod-dumbbell-row",
+      "aliases": [],
+      "video_path": "media/video/tripod-dumbbell-row.mp4",
+      "bytes": 388954,
+      "sha256": "dd4ef7edc4516c2f2ea46427e201d234ad1ce9c80a2d16cea8452721bcaa84c9",
+      "fields": {
+        "nombre": "Remo con mancuerna a un brazo",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda alta",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya una rodilla y la mano del mismo lado en un banco plano con espalda recta\nTira de la mancuerna hacia la cadera llevando el codo atrás y retrayendo el omóplato\nBaja la mancuerna lentamente con control y repite del otro lado"
+      }
+    },
+    {
+      "key": "gymplan:bent-over-dumbbell-row",
+      "aliases": [],
+      "video_path": "media/video/bent-over-dumbbell-row.mp4",
+      "bytes": 353855,
+      "sha256": "aa8bfae7fa0cd62065d6ebe61b766738bf4633f5cfa803b5c69f781cdc27d1c3",
+      "fields": {
+        "nombre": "Remo inclinado con mancuernas",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda media",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Inclínate desde la cadera con espalda plana y mancuernas bajo los hombros\nRema ambas mancuernas hacia las caderas apretando la espalda media\nBaja con control sin perder la inclinación de cadera"
+      }
+    },
+    {
+      "key": "gymplan:machine-row",
+      "aliases": [],
+      "video_path": "media/video/machine-row.mp4",
+      "bytes": 447916,
+      "sha256": "e460b295ca61837a8ce2644cb7907b3d9d8eb1d873063be17f567258dc151e98",
+      "fields": {
+        "nombre": "Remo sentado en máquina",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda media",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Bíceps"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Ajusta el asiento para que el apoyo del pecho quede cómodo en el esternón\nTira de los agarres llevando los codos más atrás de las costillas\nJunta los omóplatos y regresa suavemente hasta extender los brazos"
+      }
+    },
+    {
+      "key": "gymplan:seated-high-cable-row",
+      "aliases": [],
+      "video_path": "media/video/seated-high-cable-row.mp4",
+      "bytes": 388234,
+      "sha256": "135900b5a20255a21cc0fe94160a764213af7ad3e97c26187d6d1d9786a6f74e",
+      "fields": {
+        "nombre": "Remo alto sentado en polea",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Espalda media",
+        "musculos_secundarios": [
+          "Espalda alta",
+          "Deltoides posteriores"
+        ],
+        "equipamiento": [
+          "Polea",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Siéntate erguido en un banco frente a la polea baja sujetando la cuerda con agarre neutro\nTira de la cuerda hacia arriba y atrás rumbo al pecho alto\nPausa brevemente arriba y vuelve a extender los brazos con control"
+      }
+    },
+    {
+      "key": "gymplan:lat-pull-down",
+      "aliases": [
+        "Espalda jalon al pecho"
+      ],
+      "video_path": "media/video/lat-pull-down.mp4",
+      "bytes": 488608,
+      "sha256": "6e036970d11a21751ff82f0f510210aadd735fed2028dfd048d75ae19d35942f",
+      "fields": {
+        "nombre": "Jalón al pecho",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [
+          "Bíceps",
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Agarre justo por fuera de los hombros\nTira de la barra hacia la parte alta del pecho\nControla la barra durante todo el recorrido de subida"
+      }
+    },
+    {
+      "key": "gymplan:wide-grip-pull-up",
+      "aliases": [],
+      "video_path": "media/video/wide-grip-pull-up.mp4",
+      "bytes": 419675,
+      "sha256": "36cd4dd2c16527e1fc191e5f771a72dd28e4c4e66f8ad29b4af003c2f6ff4e93",
+      "fields": {
+        "nombre": "Dominadas con agarre ancho",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [
+          "Bíceps",
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Barra de dominadas"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Empieza desde la suspensión completa\nLleva el pecho hacia la barra\nBaja por completo en cada repetición"
+      }
+    },
+    {
+      "key": "gymplan:straight-arm-lat-pull-down",
+      "aliases": [],
+      "video_path": "media/video/straight-arm-lat-pull-down.mp4",
+      "bytes": 641063,
+      "sha256": "fa032c542b06b7193fc0818077a4616f30ce8467c5aaef329535497407d9b966",
+      "fields": {
+        "nombre": "Jalón con brazos rectos",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Brazos casi rectos, con una ligera inclinación\nLleva la barra hacia abajo hasta los muslos\nSiente los dorsales, no los tríceps"
+      }
+    },
+    {
+      "key": "gymplan:chin-up",
+      "aliases": [],
+      "video_path": "media/video/chin-up.mp4",
+      "bytes": 356268,
+      "sha256": "7621aa71a20fcf499fce6ea76aad0c85aca0a949321450c27a510e635d3515d2",
+      "fields": {
+        "nombre": "Dominadas supinas",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [
+          "Bíceps",
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Barra de dominadas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Agarra la barra al ancho de los hombros con las palmas hacia ti\nLleva los codos hacia abajo hasta pasar la barbilla por encima\nBaja por completo hasta quedar colgado con control"
+      }
+    },
+    {
+      "key": "gymplan:v-bar-pull-down",
+      "aliases": [],
+      "video_path": "media/video/v-bar-pull-down.mp4",
+      "bytes": 382119,
+      "sha256": "2bc902645780234d5010a37019fff90194e88ce7f3660a742676afd08f69ec13",
+      "fields": {
+        "nombre": "Jalón al pecho con agarre en V",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [
+          "Bíceps",
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Sujeta el agarre neutro en V e inclínate ligeramente hacia atrás\nTira del agarre hacia el pecho alto llevando los codos abajo\nExtiende los brazos arriba para estirar bien los dorsales"
+      }
+    },
+    {
+      "key": "gymplan:reverse-grip-lat-pull-down",
+      "aliases": [],
+      "video_path": "media/video/reverse-grip-lat-pull-down.mp4",
+      "bytes": 430172,
+      "sha256": "b16904195b0a8e7c9a05fb86b56ed5c2a33b843af102e2fbb09ef887a28f4201",
+      "fields": {
+        "nombre": "Jalón al pecho con agarre supino",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [
+          "Bíceps",
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Toma un agarre supino al ancho de los hombros con el pecho alto\nTira de la barra hacia el pecho alto manteniendo los codos cerca\nControla la subida hasta la extensión completa de los hombros"
+      }
+    },
+    {
+      "key": "gymplan:lying-cable-pullover",
+      "aliases": [],
+      "video_path": "media/video/lying-cable-pullover.mp4",
+      "bytes": 404632,
+      "sha256": "7f0462d4fe0e41d8fad264a8b7c2a60dad239caf9a40befd5efad960a1b2c3f2",
+      "fields": {
+        "nombre": "Pullover tumbado en polea",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Dorsales",
+        "musculos_secundarios": [
+          "Pectorales",
+          "Tríceps"
+        ],
+        "equipamiento": [
+          "Polea",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Acuéstate en un banco plano con la cabeza hacia la polea baja y agarre prono en la barra\nMantén los brazos rectos y lleva la barra en arco sobre la cabeza hacia los muslos\nPausa con los dorsales contraídos y regresa lentamente con control"
+      }
+    },
+    {
+      "key": "gymplan:superman",
+      "aliases": [],
+      "video_path": "media/video/superman.mp4",
+      "bytes": 507965,
+      "sha256": "3338ecce8e2991629c79fc7d4315dfd94c679ee18531614c8de716b7466f97bd",
+      "fields": {
+        "nombre": "Superman",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Lumbares",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Tumbado boca abajo con los brazos extendidos\nLevanta brazos y piernas a la vez\nMantén dos segundos arriba"
+      }
+    },
+    {
+      "key": "gymplan:smith-machine-deadlift",
+      "aliases": [],
+      "video_path": "media/video/smith-machine-deadlift.mp4",
+      "bytes": 718510,
+      "sha256": "775b74105d2ec70ce36d017b209058d20e3df56156dda94bac17de228b3275a2",
+      "fields": {
+        "nombre": "Peso muerto en máquina Smith",
+        "categoria": "Espalda",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Lumbares",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Colócate cerca de la barra con pies al ancho de caderas y espalda neutra\nEmpuja el suelo extendiendo caderas y rodillas al mismo tiempo\nBaja con bisagra de cadera controlada manteniendo la barra cerca"
+      }
+    },
+    {
+      "key": "gymplan:90-90-hip-crossover",
+      "aliases": [],
+      "video_path": "media/video/90-90-hip-crossover.mp4",
+      "bytes": 349763,
+      "sha256": "fa10251364c4b513314afababd053ac070008a2973b601fec2e1689a5ed8d4c8",
+      "fields": {
+        "nombre": "Rotación de cadera 90/90 en el suelo",
+        "categoria": "Espalda",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Lumbares",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Acuéstate boca arriba con brazos abiertos y rodillas a 90 grados\nGira ambas rodillas juntas hacia un lado manteniendo los hombros apoyados\nPausa un momento y cambia con suavidad al otro lado"
+      }
+    },
+    {
+      "key": "gymplan:rollover-into-v-sits",
+      "aliases": [],
+      "video_path": "media/video/rollover-into-v-sits.mp4",
+      "bytes": 621886,
+      "sha256": "f9305eb3fd9691eb36509e11fe7e50e413f15bbdd98ba18082b00f63393804c1",
+      "fields": {
+        "nombre": "Rodada hacia sentado en V",
+        "categoria": "Espalda",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Lumbares",
+        "musculos_secundarios": [
+          "Abdominales",
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Rueda con control sobre la espalda alta llevando las piernas atrás\nRueda hacia adelante a una posición en V y estira los brazos al centro\nMantén un ritmo suave sin tirones en el cuello ni la zona lumbar"
+      }
+    },
+    {
+      "key": "gymplan:sit-up",
+      "aliases": [],
+      "video_path": "media/video/sit-up.mp4",
+      "bytes": 355090,
+      "sha256": "c627ecaf66037b3b7865dfa611c9d4f1db576758e625bb235bd537f5281bf314",
+      "fields": {
+        "nombre": "Abdominales",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abdominales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Pies sujetos, rodillas flexionadas\nSube enrollando vértebra a vértebra\nBaja despacio hasta el suelo"
+      }
+    },
+    {
+      "key": "gymplan:lying-floor-leg-raise",
+      "aliases": [],
+      "video_path": "media/video/lying-floor-leg-raise.mp4",
+      "bytes": 593734,
+      "sha256": "00d60f108cf9e28b55ca1871c777d78359f6bfb070ca604ee8074a2028f36716",
+      "fields": {
+        "nombre": "Elevación de piernas tumbado",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abdominales",
+        "musculos_secundarios": [
+          "Flexores de cadera"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Presiona la zona lumbar contra el suelo\nSube las piernas rectas hasta la vertical\nBaja hasta quedar justo por encima del suelo"
+      }
+    },
+    {
+      "key": "gymplan:weighted-crunch",
+      "aliases": [],
+      "video_path": "media/video/weighted-crunch.mp4",
+      "bytes": 515602,
+      "sha256": "94ca8aa1346a66ec4477be3dd6f4d276b82fd6d27460029a36c36af0bc75eef5",
+      "fields": {
+        "nombre": "Crunch con disco",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abdominales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Discos"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Sujeta el disco sobre el pecho\nAcerca las costillas hacia las caderas\nExhala con fuerza arriba"
+      }
+    },
+    {
+      "key": "gymplan:cable-crunch",
+      "aliases": [],
+      "video_path": "media/video/cable-crunch.mp4",
+      "bytes": 313121,
+      "sha256": "7374e778a3152726db2b3c0d8f9022bbeb4652ec502fc36991c26cb884dcaa6f",
+      "fields": {
+        "nombre": "Crunch de rodillas en polea",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abdominales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Arrodíllate bajo la polea alta sujetando la cuerda junto a la cabeza\nMantén las caderas quietas y flexiona las costillas hacia la pelvis\nExhala con fuerza abajo y vuelve despacio manteniendo la tensión"
+      }
+    },
+    {
+      "key": "gymplan:abdominal-barbell-rollouts",
+      "aliases": [],
+      "video_path": "media/video/abdominal-barbell-rollouts.mp4",
+      "bytes": 519049,
+      "sha256": "69dc3b52cfe51a0b028502897a0011a1727d557a975dd943b467bc6a6cd3bfff",
+      "fields": {
+        "nombre": "Rueda abdominal con barra",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abdominales",
+        "musculos_secundarios": [
+          "Deltoides",
+          "Dorsales"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Arrodíllate detrás de una barra cargada activando abdomen y glúteos\nRueda la barra hacia adelante sin arquear la espalda baja\nRegresa a la posición inicial tirando con el core y los dorsales"
+      }
+    },
+    {
+      "key": "gymplan:dead-bug",
+      "aliases": [],
+      "video_path": "media/video/dead-bug.mp4",
+      "bytes": 353641,
+      "sha256": "27b74c4a755772f519b1a8a2ddf9539680f64a2ae781c8c4afc1a42d8738eb10",
+      "fields": {
+        "nombre": "Bicho muerto (Dead Bug)",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abdominales",
+        "musculos_secundarios": [
+          "Flexores de cadera"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Acuéstate boca arriba presionando la zona lumbar contra el suelo\nExtiende brazo y pierna contrarios lentamente mientras exhalas\nVuelve al centro con control y alterna los lados"
+      }
+    },
+    {
+      "key": "gymplan:tall-kneeling-cable-lift",
+      "aliases": [],
+      "video_path": "media/video/tall-kneeling-cable-lift.mp4",
+      "bytes": 557043,
+      "sha256": "8814320a8ae2ad1772aa008fae68d061af5969c796668fce32ee6a9cbc12df47",
+      "fields": {
+        "nombre": "Elevación en polea de rodillas",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Oblicuos",
+        "musculos_secundarios": [
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Arrodíllate erguido con las caderas rectas\nSube la cuerda en diagonal a través del cuerpo\nResiste la rotación en el camino de vuelta"
+      }
+    },
+    {
+      "key": "gymplan:tall-kneeling-cable-chop",
+      "aliases": [],
+      "video_path": "media/video/tall-kneeling-cable-chop.mp4",
+      "bytes": 536918,
+      "sha256": "f832c70f2dec70a83672e084b6871caafc8394fe7f6d61a86b0954c14dade629",
+      "fields": {
+        "nombre": "Leñador en polea de rodillas",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Oblicuos",
+        "musculos_secundarios": [
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Empieza arriba en un lado\nBaja en diagonal a través del cuerpo\nMantén las caderas mirando al frente"
+      }
+    },
+    {
+      "key": "gymplan:split-stance-cable-lift",
+      "aliases": [],
+      "video_path": "media/video/split-stance-cable-lift.mp4",
+      "bytes": 636756,
+      "sha256": "5de6e474047aa95988f550332a0be3e33cee094d37d9022657dbd3c70420127c",
+      "fields": {
+        "nombre": "Elevación en polea en posición dividida",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Oblicuos",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Posición dividida estrecha\nSube de abajo arriba a través del cuerpo\nMantén el equilibrio sobre el pie delantero"
+      }
+    },
+    {
+      "key": "gymplan:side-plank-with-hip-dip",
+      "aliases": [],
+      "video_path": "media/video/side-plank-with-hip-dip.mp4",
+      "bytes": 188361,
+      "sha256": "e4ad2da691c03a946c35188c4d04391ed3d98df93b86f501d1575d94fbed743a",
+      "fields": {
+        "nombre": "Plancha lateral con descenso de cadera",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Oblicuos",
+        "musculos_secundarios": [
+          "Abdominales",
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Coloca el codo justo debajo del hombro en plancha lateral recta\nBaja suavemente la cadera inferior hacia el suelo con control\nVuelve a elevar la cadera apretando el costado de la cintura"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-side-bends",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-side-bends.mp4",
+      "bytes": 218988,
+      "sha256": "2d6bb219329c4b3dfe038215069a9d55bd269b37e78ac72ae05a84cf7dfc9617",
+      "fields": {
+        "nombre": "Flexión lateral con mancuerna",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Oblicuos",
+        "musculos_secundarios": [
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido con pies al ancho de hombros y mancuernas a los lados\nInclínate recto de lado desde la cintura hacia la rodilla sin girar\nContrae el oblicuo contrario para volver a erguirte"
+      }
+    },
+    {
+      "key": "gymplan:low-wood-chop",
+      "aliases": [],
+      "video_path": "media/video/low-wood-chop.mp4",
+      "bytes": 313853,
+      "sha256": "e9c1a4cb43d322eb6a6f64c6e950cdf2993cecaca03af498acecb05319367033",
+      "fields": {
+        "nombre": "Leñador en polea baja",
+        "categoria": "Core",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Oblicuos",
+        "musculos_secundarios": [
+          "Abdominales",
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Colócate de lado a la polea baja sujetando el agarre con ambas manos\nRota desde caderas y torso tirando en diagonal hacia arriba\nControla el regreso hacia abajo rumbo a la polea"
+      }
+    },
+    {
+      "key": "gymplan:barbell-hip-thrust",
+      "aliases": [],
+      "video_path": "media/video/barbell-hip-thrust.mp4",
+      "bytes": 479580,
+      "sha256": "5a398e255028ed9b9344872d33cc23b0df577665b03ae6590c808cc7f8510e44",
+      "fields": {
+        "nombre": "Hip thrust con barra",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Barra",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Espalda alta en el borde del banco, barra sobre las caderas\nEmpuja con los talones hasta extender del todo la cadera\nBarbilla pegada, costillas abajo en la parte alta"
+      }
+    },
+    {
+      "key": "gymplan:hyperextension",
+      "aliases": [],
+      "video_path": "media/video/hyperextension.mp4",
+      "bytes": 446825,
+      "sha256": "d42636a992b73dab6b2ffbf26abbd786c2922aa3039c619c555b908fea16347f",
+      "fields": {
+        "nombre": "Extensión de espalda",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Isquiotibiales",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Cojín justo por debajo del pliegue de la cadera\nBaja con la espalda recta\nSube hasta que el cuerpo forme una línea"
+      }
+    },
+    {
+      "key": "gymplan:good-mornings",
+      "aliases": [],
+      "video_path": "media/video/good-mornings.mp4",
+      "bytes": 441917,
+      "sha256": "bf14b80adcbdba7951b9260e0ce4851d5879f5008421a7cbd02115b34724d38b",
+      "fields": {
+        "nombre": "Buenos días con barra",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Isquiotibiales",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Avanzado",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Barra en la espalda alta, rodillas ligeramente flexionadas\nLleva la cadera atrás hasta que el torso quede casi paralelo\nLevántate apretando los glúteos"
+      }
+    },
+    {
+      "key": "gymplan:bodyweight-glute-bridge",
+      "aliases": [],
+      "video_path": "media/video/bodyweight-glute-bridge.mp4",
+      "bytes": 430006,
+      "sha256": "2ba2116b8447ab7f59cc92d0792673ed8fcf00e5472b177cf95de28f12bd8cbe",
+      "fields": {
+        "nombre": "Puente de glúteos",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Isquiotibiales",
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Acuéstate boca arriba con rodillas flexionadas y talones cerca de glúteos\nEmpuja con los talones hasta alinear rodillas, caderas y hombros\nAprieta fuerte los glúteos arriba sin arquear la espalda baja"
+      }
+    },
+    {
+      "key": "gymplan:curtsy-lunge",
+      "aliases": [],
+      "video_path": "media/video/curtsy-lunge.mp4",
+      "bytes": 404049,
+      "sha256": "025f18c28b29605cc0702d4bfa92298dcd4e9f5a51d6a5f9971ecb7341503b1e",
+      "fields": {
+        "nombre": "Zancada cruzada",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Cuádriceps",
+          "Abductores"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Da un paso atrás y en diagonal detrás de la pierna delantera\nBaja hasta que el muslo delantero quede casi paralelo al suelo\nEmpuja con el talón delantero para subir y cambia de lado"
+      }
+    },
+    {
+      "key": "gymplan:glute-kick-back",
+      "aliases": [],
+      "video_path": "media/video/glute-kick-back.mp4",
+      "bytes": 297297,
+      "sha256": "361cfb0129fc902b2e6cfd7c55e0801501ceb48971c47042a952def48f7958ee",
+      "fields": {
+        "nombre": "Patada de glúteo en cuadrupedia",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Colócate a cuatro patas con el core firme y la espalda plana\nEmpuja un talón hacia atrás y arriba manteniendo la rodilla flexionada\nAprieta el glúteo arriba sin rotar las caderas"
+      }
+    },
+    {
+      "key": "gymplan:cable-glute-kickback",
+      "aliases": [],
+      "video_path": "media/video/cable-glute-kickback.mp4",
+      "bytes": 375376,
+      "sha256": "5f4f4a5dc5d43d609e26d8fde0920dcac55c4166819682e2e9effa82eaa07fe3",
+      "fields": {
+        "nombre": "Patada de glúteo en polea",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Glúteos",
+        "musculos_secundarios": [
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Coloca una tobillera en la polea baja, mira hacia la máquina e inclínate ligeramente con espalda plana\nActiva el core y empuja el talón de trabajo con suavidad hacia atrás y ligeramente arriba\nAprieta el glúteo en la extensión máxima sin arquear la zona lumbar y vuelve con control"
+      }
+    },
+    {
+      "key": "gymplan:barbell-back-squat",
+      "aliases": [
+        "Sentadillas barra"
+      ],
+      "video_path": "media/video/barbell-back-squat.mp4",
+      "bytes": 589793,
+      "sha256": "efeb07ad150adda0c4fb9c54ef8935d6ba72b20cbb9eb44fe83048b0725163f6",
+      "fields": {
+        "nombre": "Sentadilla trasera con barra",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Aductores"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Activa el core antes de bajar\nLas rodillas siguen la dirección de los pies\nEmpuja hacia arriba con todo el pie"
+      }
+    },
+    {
+      "key": "gymplan:leg-press",
+      "aliases": [],
+      "video_path": "media/video/leg-press.mp4",
+      "bytes": 667366,
+      "sha256": "8c176158b027eef44a33513b04cf83559605ce1b5237b48eeaf1fb9d03fcca76",
+      "fields": {
+        "nombre": "Prensa de piernas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Pies a la anchura de los hombros, en el centro de la plataforma\nBaja hasta que las rodillas lleguen a unos 90 grados\nNo bloquees las rodillas arriba"
+      }
+    },
+    {
+      "key": "gymplan:machine-hack-squat",
+      "aliases": [],
+      "video_path": "media/video/machine-hack-squat.mp4",
+      "bytes": 750603,
+      "sha256": "2ffcdc5d4cbf60039907ac528d9d1c20dc10c0752febaadb76fd7a72cc87b984",
+      "fields": {
+        "nombre": "Sentadilla hack",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Espalda plana contra el respaldo\nBaja profundo con control\nEmpuja con la parte media del pie"
+      }
+    },
+    {
+      "key": "gymplan:exercise-ball-wall-squat",
+      "aliases": [],
+      "video_path": "media/video/exercise-ball-wall-squat.mp4",
+      "bytes": 340239,
+      "sha256": "f021447ebe74898d886b9ba23ffc11ea663e416231ec01f40bdc1da8f52d2244",
+      "fields": {
+        "nombre": "Sentadilla en pared con fitball",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Fitball"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Balón entre la zona lumbar y la pared\nBaja en sentadilla con el balón rodando contigo\nPonte de pie y aprieta los glúteos"
+      }
+    },
+    {
+      "key": "gymplan:front-squat",
+      "aliases": [
+        "Front Squat"
+      ],
+      "video_path": "media/video/front-squat.mp4",
+      "bytes": 585415,
+      "sha256": "803dc28e89b7708b14872c257f9b0f1773dfbcd216f1c9567aafd61c1704c92d",
+      "fields": {
+        "nombre": "Sentadilla frontal con barra",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya la barra sobre los hombros delanteros con los codos altos\nBaja con el torso erguido hasta pasar la paralela con los muslos\nEmpuja con todo el pie manteniendo los codos elevados"
+      }
+    },
+    {
+      "key": "gymplan:leg-extension",
+      "aliases": [
+        "Extension Cuadriceps"
+      ],
+      "video_path": "media/video/leg-extension.mp4",
+      "bytes": 406584,
+      "sha256": "837dc42bc25d63d57acd710e34bbd370fabc480043c808496547c33cd49b6c5e",
+      "fields": {
+        "nombre": "Extensión de cuádriceps",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Alinea las rodillas con el eje de la máquina y el rodillo sobre los tobillos\nExtiende las piernas con fluidez y aprieta los cuádriceps arriba\nBaja lentamente sin dejar golpear las placas"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-goblet-squat",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-goblet-squat.mp4",
+      "bytes": 306857,
+      "sha256": "39c0a81cbc21d9fc99ceb5e25abafb519eb50e7b88c89e82c4a2a461e1e09cd8",
+      "fields": {
+        "nombre": "Sentadilla goblet con mancuerna",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Abdominales"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Sujeta una mancuerna vertical contra el pecho con los codos pegados\nBaja entre las caderas con pecho alto y rodillas hacia las puntas\nEmpuja con los talones para volver a ponerte de pie"
+      }
+    },
+    {
+      "key": "gymplan:bulgarian-split-squat",
+      "aliases": [],
+      "video_path": "media/video/bulgarian-split-squat.mp4",
+      "bytes": 411600,
+      "sha256": "fa41dcfd526d919426e7594e1d8ee9631cfe1b1581dcfd2e19e18ac37245f888",
+      "fields": {
+        "nombre": "Sentadilla búlgara con mancuernas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya el pie trasero en un banco detrás de ti con mancuernas a los lados\nBaja en vertical hasta que la rodilla trasera se acerque al suelo bajo la cadera\nEmpuja con el pie delantero para ponerte de pie manteniendo el equilibrio"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-walking-lunge",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-walking-lunge.mp4",
+      "bytes": 1015919,
+      "sha256": "81fe03943392ad354e34973107285a8d5077979eb0c9598baf7e0d5c1a771c06",
+      "fields": {
+        "nombre": "Zancadas caminando con mancuernas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuádriceps",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Isquiotibiales"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Avanzado",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Sujeta las mancuernas a los lados y da una zancada larga y controlada al frente\nFlexiona ambas rodillas hasta que la rodilla trasera toque o roce el suelo\nEmpuja con el pie delantero para levantarte y avanzar con la otra pierna"
+      }
+    },
+    {
+      "key": "gymplan:stiff-leg-deadlift",
+      "aliases": [],
+      "video_path": "media/video/stiff-leg-deadlift.mp4",
+      "bytes": 421810,
+      "sha256": "0eb070d20b01b5c6c53744ae0934c7d2f69f2fbc6303cf7a8b7d42fa05cfcc03",
+      "fields": {
+        "nombre": "Peso muerto con piernas rígidas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Rodillas ligeramente flexionadas, barra cerca de las piernas\nInclínate hasta notar un estiramiento fuerte en el femoral\nVuelve llevando la cadera hacia delante"
+      }
+    },
+    {
+      "key": "gymplan:seated-leg-curl",
+      "aliases": [],
+      "video_path": "media/video/seated-leg-curl.mp4",
+      "bytes": 530075,
+      "sha256": "f88603a2d40de9d742dccdccd88e44a7abb7d2504aa6dabb8b0c4098b829f2b0",
+      "fields": {
+        "nombre": "Curl femoral sentado",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Alinea la rodilla con el eje de la máquina\nLleva el rodillo hacia atrás por debajo del asiento\nVuelve despacio, manteniendo la tensión"
+      }
+    },
+    {
+      "key": "gymplan:exercise-ball-leg-curl",
+      "aliases": [],
+      "video_path": "media/video/exercise-ball-leg-curl.mp4",
+      "bytes": 443191,
+      "sha256": "ccf47a6bea898e544448fb28eba61a352213ab79f805c4f602610951acacc8cc",
+      "fields": {
+        "nombre": "Curl femoral con fitball",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Fitball"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Talones sobre el balón, caderas elevadas\nAcerca el balón hacia los glúteos\nMantén las caderas arriba todo el tiempo"
+      }
+    },
+    {
+      "key": "gymplan:nordic-hamstring-curl",
+      "aliases": [],
+      "video_path": "media/video/nordic-hamstring-curl.mp4",
+      "bytes": 625988,
+      "sha256": "ebe48b779a3e0d6d05ae6da4c0e169141ad6ac0d8f79b07378d9165082df044a",
+      "fields": {
+        "nombre": "Curl nórdico de isquios",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Avanzado",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "De rodillas con los tobillos sujetos\nBaja el cuerpo hacia delante lo más lento posible\nFrena con las manos y empuja para volver arriba"
+      }
+    },
+    {
+      "key": "gymplan:deadlifts",
+      "aliases": [],
+      "video_path": "media/video/deadlifts.mp4",
+      "bytes": 683545,
+      "sha256": "20e2f6fd753ad81b4d4e55a03104afafd457cdda586e97c8cb843343c1c93c88",
+      "fields": {
+        "nombre": "Peso muerto con barra",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Pies al ancho de caderas, barra sobre el mediopié y espalda firme\nEmpuja el suelo manteniendo la barra pegada a las espinillas\nExtiende caderas y rodillas juntas y baja con bisagra controlada"
+      }
+    },
+    {
+      "key": "gymplan:leg-curl",
+      "aliases": [],
+      "video_path": "media/video/leg-curl.mp4",
+      "bytes": 605437,
+      "sha256": "f2c552258d97140b0e0b7265f29c97747389994f2f196737dc97b28859c5fbe8",
+      "fields": {
+        "nombre": "Curl femoral tumbado",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Acuéstate boca abajo con caderas pegadas al banco y rodillo sobre talones\nLleva los talones hacia los glúteos contrayendo los isquiotibiales\nBaja despacio hasta extender las piernas sin despegar la cadera"
+      }
+    },
+    {
+      "key": "gymplan:glute-ham-raise",
+      "aliases": [],
+      "video_path": "media/video/glute-ham-raise.mp4",
+      "bytes": 462694,
+      "sha256": "5d7c3eb7500ad686e98324ab006a02a0139adefeb6970825b14fbca453b56726",
+      "fields": {
+        "nombre": "Elevación glúteo-femoral (GHR)",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Gemelos"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Asegura los tobillos y mantén una línea recta de rodillas a cabeza\nBaja el torso al frente con control hasta quedar paralelo al suelo\nEmpuja con las puntas en la placa y sube con femorales y glúteos"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-stiff-leg-deadlift",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-stiff-leg-deadlift.mp4",
+      "bytes": 320014,
+      "sha256": "4aff17d2508ffb3588ae8e37f2531d68a2be776f96d690a3781aea74fa14eec0",
+      "fields": {
+        "nombre": "Peso muerto piernas rígidas con mancuernas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Pies al ancho de hombros, mancuernas frente a los muslos, pecho alto y rodillas suaves\nEmpuja las caderas atrás bajando las mancuernas pegadas a las piernas hasta estirar femorales\nLleva las caderas al frente para erguirte manteniendo la espalda recta"
+      }
+    },
+    {
+      "key": "gymplan:dumbbell-romanian-deadlift",
+      "aliases": [],
+      "video_path": "media/video/dumbbell-romanian-deadlift.mp4",
+      "bytes": 432524,
+      "sha256": "b98fb5cffd6af912510759e65e478db1bfaab5e52f36adcf76f5a61127464c95",
+      "fields": {
+        "nombre": "Peso muerto rumano con mancuernas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Isquiotibiales",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Lumbares"
+        ],
+        "equipamiento": [
+          "Mancuernas"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Pies al ancho de caderas, mancuernas frente a los muslos, pecho alto y rodillas suaves\nEmpuja las caderas atrás bajando las mancuernas pegadas a las piernas hasta estirar los femorales\nLleva las caderas adelante para erguirte y aprieta los glúteos sin hiperextender la espalda"
+      }
+    },
+    {
+      "key": "gymplan:hip-adduction-machine",
+      "aliases": [
+        "Aductor interno máquina"
+      ],
+      "video_path": "media/video/hip-adduction-machine.mp4",
+      "bytes": 351994,
+      "sha256": "81e64b8fe0dd420ab8b6f4fd7c0c5131fac4e7358a90813006358f417e7a7183",
+      "fields": {
+        "nombre": "Máquina de aductores",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Aductores",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Siéntate erguido contra el respaldo\nAprieta las piernas una contra otra\nAbre despacio hasta un estiramiento cómodo"
+      }
+    },
+    {
+      "key": "gymplan:alternating-lateral-lunge-with-overhead-reach",
+      "aliases": [],
+      "video_path": "media/video/alternating-lateral-lunge-with-overhead-reach.mp4",
+      "bytes": 756229,
+      "sha256": "d84a87b56c24cc22321ed6984e7966aa89c84583d262fadbb2aa2b94678df06e",
+      "fields": {
+        "nombre": "Zancada lateral con alcance sobre la cabeza",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Aductores",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Cuádriceps"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Da un paso amplio y siéntate sobre una cadera\nEstira ambos brazos por encima de la cabeza\nAlterna los lados con control"
+      }
+    },
+    {
+      "key": "gymplan:deep-squat-prying",
+      "aliases": [],
+      "video_path": "media/video/deep-squat-prying.mp4",
+      "bytes": 501514,
+      "sha256": "0fab2ae96ce1b097d64afc1533ffb62c5dbb0eaa9b1e5f0010d92c0ddbe59bf5",
+      "fields": {
+        "nombre": "Sentadilla profunda con apertura de rodillas",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Aductores",
+        "musculos_secundarios": [
+          "Flexores de cadera"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Baja a una sentadilla profunda con los talones en el suelo\nUsa los codos para empujar las rodillas hacia fuera\nDesplázate de lado a lado despacio"
+      }
+    },
+    {
+      "key": "gymplan:cable-hip-adduction",
+      "aliases": [],
+      "video_path": "media/video/cable-hip-adduction.mp4",
+      "bytes": 240830,
+      "sha256": "7200b1665c9ee59823099000c7918981b0fd108c47c5495405df68b8a0976a54",
+      "fields": {
+        "nombre": "Aducción de cadera en polea",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Aductores",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Coloca una tobillera en la polea baja y sujétate de lado al soporte\nCruza la pierna de trabajo suavemente por delante de la de apoyo\nControla el regreso hacia afuera sin inclinar el torso"
+      }
+    },
+    {
+      "key": "gymplan:rocking-frog-stretch",
+      "aliases": [],
+      "video_path": "media/video/rocking-frog-stretch.mp4",
+      "bytes": 350385,
+      "sha256": "4cbb82dab9c22c01dc37b088cc13567071ef1a85fa86183361659d713a520f59",
+      "fields": {
+        "nombre": "Estiramiento de rana con balanceo",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Aductores",
+        "musculos_secundarios": [
+          "Flexores de cadera"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Empieza a cuatro patas con manos bajo los hombros, rodillas abiertas y puntas apoyadas\nEmpuja con las manos para llevar las caderas atrás manteniendo el pecho alto\nVuelve suavemente al inicio al alcanzar un estiramiento cómodo en la ingle"
+      }
+    },
+    {
+      "key": "gymplan:adductor-foam-rolling",
+      "aliases": [],
+      "video_path": "media/video/adductor-foam-rolling.mp4",
+      "bytes": 451735,
+      "sha256": "0d8ad90c996138bdd7b6ff2f89c95f981c21465f086165ce64f9785198336b79",
+      "fields": {
+        "nombre": "Rodillo de espuma para aductores",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Aductores",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Rodillo de espuma"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Apoya los antebrazos boca abajo con un muslo de lado sobre el rodillo\nRueda despacio desde justo encima de la rodilla interna hacia la ingle\nHaz pausa respirando 20 a 30 segundos en los puntos tensos"
+      }
+    },
+    {
+      "key": "gymplan:cable-hip-abduction",
+      "aliases": [],
+      "video_path": "media/video/cable-hip-abduction.mp4",
+      "bytes": 350458,
+      "sha256": "de7685b61d4b5fead2a0b1e291621d90c8416a299b9bbe5a461ed152ccbd8050",
+      "fields": {
+        "nombre": "Abducción de cadera en polea",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abductores",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Polea"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Tobillera en el tobillo exterior\nLleva la pierna hacia fuera sin inclinarte\nVuelve en dos segundos"
+      }
+    },
+    {
+      "key": "gymplan:hip-abduction-machine",
+      "aliases": [],
+      "video_path": "media/video/hip-abduction-machine.mp4",
+      "bytes": 404468,
+      "sha256": "8efc7033d7c6e8cc1b0f568ff3674a86ae0f522920537b6ee27040df4e10b7c2",
+      "fields": {
+        "nombre": "Máquina de abducción de cadera",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Abductores",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Siéntate erguido con la espalda apoyada y los muslos contra las almohadillas\nAbre las piernas con fluidez usando la cadera externa y glúteos\nPausa brevemente en la apertura máxima y cierra con control"
+      }
+    },
+    {
+      "key": "gymplan:standing-machine-calf-raise",
+      "aliases": [],
+      "video_path": "media/video/standing-machine-calf-raise.mp4",
+      "bytes": 457605,
+      "sha256": "722bcb2ff5d63b6a295d950bdd8b9013d961c289611946f1c207106deefc9844",
+      "fields": {
+        "nombre": "Elevación de talones de pie",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Gemelos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Parte delantera de los pies en el borde\nSube lo más alto posible\nBaja hasta un estiramiento completo"
+      }
+    },
+    {
+      "key": "gymplan:seated-calf-raise",
+      "aliases": [],
+      "video_path": "media/video/seated-calf-raise.mp4",
+      "bytes": 557530,
+      "sha256": "85c92922dd116ca5011688c9862b4bedad61095535dec1dd22dcd262a17682cd",
+      "fields": {
+        "nombre": "Elevación de talones sentado",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Gemelos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Cojín bien ajustado sobre las rodillas\nEmpuja a través del dedo gordo\nHaz una pausa en el estiramiento"
+      }
+    },
+    {
+      "key": "gymplan:45-degree-leg-press-calf-raise",
+      "aliases": [],
+      "video_path": "media/video/45-degree-leg-press-calf-raise.mp4",
+      "bytes": 757410,
+      "sha256": "4b986a6c86916f7044c3381e2577024524eb2b305994a466606b2cce1b76f38d",
+      "fields": {
+        "nombre": "Elevación de talones en prensa",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Gemelos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Solo la parte delantera de los pies en la plataforma\nRodillas rectas pero sin bloquear\nRango completo y ritmo lento"
+      }
+    },
+    {
+      "key": "gymplan:bodyweight-standing-calf-raise",
+      "aliases": [],
+      "video_path": "media/video/bodyweight-standing-calf-raise.mp4",
+      "bytes": 213477,
+      "sha256": "fea63d7dc052c0947a4e0ca11793498805ce2df7bdd038cc458f9cc548feb751",
+      "fields": {
+        "nombre": "Elevación de talones de pie sin peso",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Gemelos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Ponte erguido apoyando la parte delantera de los pies en el suelo o escalón\nSube con fluidez sobre las puntas y pausa arriba\nBaja despacio hasta estirar por completo los gemelos"
+      }
+    },
+    {
+      "key": "gymplan:seated-dumbbell-calf-raise",
+      "aliases": [],
+      "video_path": "media/video/seated-dumbbell-calf-raise.mp4",
+      "bytes": 181261,
+      "sha256": "6eff413d3a431542e279a9f3d26b4c3620c569866bfb2c9471a59c196637958d",
+      "fields": {
+        "nombre": "Elevación de talones sentado con mancuernas",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Gemelos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Mancuernas",
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Siéntate erguido con una mancuerna apoyada sobre cada rodilla\nEmpuja con la punta de los pies para elevar bien los talones\nBaja lentamente para lograr un estiramiento profundo"
+      }
+    },
+    {
+      "key": "gymplan:donkey-calf-raise",
+      "aliases": [],
+      "video_path": "media/video/donkey-calf-raise.mp4",
+      "bytes": 180127,
+      "sha256": "5042fb1f76c6deefaf0077242e997ed5935e632e13dad9132b2c2f52ffc58091",
+      "fields": {
+        "nombre": "Elevación de talones tipo burro",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Gemelos",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Flexiona la cadera apoyando los antebrazos en un banco, rodillas rectas\nSube bien sobre la parte delantera de los pies apretando los gemelos\nBaja los talones lentamente para un estiramiento profundo"
+      }
+    },
+    {
+      "key": "gymplan:45-degree-toe-raise",
+      "aliases": [],
+      "video_path": "media/video/45-degree-toe-raise.mp4",
+      "bytes": 198693,
+      "sha256": "cdbfbba8fd3ab73c196e56f525dc324e42a865facd53b16445623aa4571c466c",
+      "fields": {
+        "nombre": "Elevación de puntas a 45 grados",
+        "categoria": "Piernas",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Tibial anterior",
+        "musculos_secundarios": [
+          "Gemelos"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Aislamiento",
+        "consejos": "Apoya los talones firmemente en la plataforma con las puntas libres\nLleva las puntas de los pies hacia las espinillas todo lo posible\nPausa un instante arriba y baja con control"
+      }
+    },
+    {
+      "key": "gymplan:knee-break-ankle-mobilization",
+      "aliases": [],
+      "video_path": "media/video/knee-break-ankle-mobilization.mp4",
+      "bytes": 273471,
+      "sha256": "7e1644115704ce337d7676acc9933dfbe4b8ef557adb1184f2cc9501c6b38847",
+      "fields": {
+        "nombre": "Movilización de tobillo en media rodilla",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Tibial anterior",
+        "musculos_secundarios": [
+          "Gemelos"
+        ],
+        "equipamiento": [
+          "Discos"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Ponte de pie erguido con un disco debajo de la parte delantera de los pies\nMantén el torso recto y flexiona las rodillas hacia adelante para doblar los tobillos\nVuelve a extender las rodillas al alcanzar el rango máximo del tobillo"
+      }
+    },
+    {
+      "key": "gymplan:foam-rolling-anterior-calf",
+      "aliases": [],
+      "video_path": "media/video/foam-rolling-anterior-calf.mp4",
+      "bytes": 409065,
+      "sha256": "a4f150d59c638d88fbca7b87d014a7823bfcb98b90422a72ad9f015ba94dec91",
+      "fields": {
+        "nombre": "Rodillo de espuma para tibial anterior",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Tibial anterior",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Rodillo de espuma"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Apóyate sobre el rodillo girando ligeramente hacia el músculo lateral de la espinilla\nRueda despacio desde debajo de la rodilla hacia el tobillo\nEvita rodar sobre el hueso y pausa brevemente en zonas tensas"
+      }
+    },
+    {
+      "key": "gymplan:cradle-walk",
+      "aliases": [],
+      "video_path": "media/video/cradle-walk.mp4",
+      "bytes": 569861,
+      "sha256": "c56eff174eaa9f00bf467203bfb572f1aa4d24fabb51009711d617106b55ed10",
+      "fields": {
+        "nombre": "Cradle walk",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Flexores de cadera",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Sube una espinilla y abrázala hacia el pecho\nElévate sobre la punta del pie de apoyo\nDa un paso adelante y cambia de lado"
+      }
+    },
+    {
+      "key": "gymplan:fire-hydrant-circles",
+      "aliases": [],
+      "video_path": "media/video/fire-hydrant-circles.mp4",
+      "bytes": 432945,
+      "sha256": "a0365104831fb9499a64f3d94aa5d92f768548faf63416f78f8566ab9e8153ec",
+      "fields": {
+        "nombre": "Círculos de cadera en cuadrupedia",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Flexores de cadera",
+        "musculos_secundarios": [
+          "Abductores"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Manos bajo los hombros, rodillas bajo las caderas\nDibuja círculos grandes con una rodilla\nMantén el torso quieto"
+      }
+    },
+    {
+      "key": "gymplan:kneeling-posterior-hip-capsule-mobilization",
+      "aliases": [],
+      "video_path": "media/video/kneeling-posterior-hip-capsule-mobilization.mp4",
+      "bytes": 449470,
+      "sha256": "86ac4397eeaf99dd4e1ae73c45d458117a9348679d5f1b024395517ec191f468",
+      "fields": {
+        "nombre": "Movilización de la cápsula de cadera de rodillas",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Flexores de cadera",
+        "musculos_secundarios": [
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "De rodillas con una pierna cruzada por detrás\nLleva la cadera hacia atrás y hacia un lado\nRespira dentro del estiramiento"
+      }
+    },
+    {
+      "key": "gymplan:cradle-walk-to-forward-lunge",
+      "aliases": [],
+      "video_path": "media/video/cradle-walk-to-forward-lunge.mp4",
+      "bytes": 954646,
+      "sha256": "c1be68832a93367c6086b6d2b2225f45ed021cf3750d1ee4872b5f645c3619f7",
+      "fields": {
+        "nombre": "Caminata cuna con zancada frontal",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Flexores de cadera",
+        "musculos_secundarios": [
+          "Glúteos",
+          "Cuádriceps"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Lleva una espinilla hacia el pecho para abrir la cadera antes de avanzar\nDa un paso al frente hacia una zancada controlada con pecho alto\nImpúlsate para ponerte de pie y repite con el otro lado"
+      }
+    },
+    {
+      "key": "gymplan:foam-rolling-hip-flexor",
+      "aliases": [],
+      "video_path": "media/video/foam-rolling-hip-flexor.mp4",
+      "bytes": 351499,
+      "sha256": "2aa59386c74779a7d883d2878bc9a83cd4233909482a471f51000b40361e01a0",
+      "fields": {
+        "nombre": "Rodillo de espuma para flexores de cadera",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Flexores de cadera",
+        "musculos_secundarios": [
+          "Cuádriceps"
+        ],
+        "equipamiento": [
+          "Rodillo de espuma"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Apóyate en los antebrazos con el rodillo justo bajo el hueso frontal de la cadera\nRueda lentamente sobre el muslo superior y el pliegue de la cadera\nPausa en las zonas tensas respirando profundo y despacio"
+      }
+    },
+    {
+      "key": "gymplan:hip-flexor-lacrosse-ball",
+      "aliases": [],
+      "video_path": "media/video/hip-flexor-lacrosse-ball.mp4",
+      "bytes": 457574,
+      "sha256": "daf7949b32fd5787fc3f9c1654bb5d5e02472de6749fc567873a2b166512d6d1",
+      "fields": {
+        "nombre": "Liberación de flexor de cadera con pelota",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Flexores de cadera",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Pelota de masaje"
+        ],
+        "nivel": "Intermedio",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Coloca la pelota justo debajo del pliegue frontal de la cadera boca abajo\nCarga el peso suavemente sobre la pelota sin arquear la espalda baja\nRespira despacio y haz pequeños círculos sobre los puntos tensos"
+      }
+    },
+    {
+      "key": "gymplan:it-band-foam-rolling",
+      "aliases": [],
+      "video_path": "media/video/it-band-foam-rolling.mp4",
+      "bytes": 547525,
+      "sha256": "232f2ee8fe2032a1ed025396dadeefc7c4e38da3a13788c535b7a875f78fb991",
+      "fields": {
+        "nombre": "Rodillo de espuma para la banda iliotibial",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Banda iliotibial",
+        "musculos_secundarios": [
+          "Cuádriceps"
+        ],
+        "equipamiento": [
+          "Rodillo de espuma"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Túmbate de lado sobre el rodillo\nRueda desde la cadera hasta justo por encima de la rodilla\nDetente un respiro en los puntos tensos"
+      }
+    },
+    {
+      "key": "gymplan:neck-tiger-tail",
+      "aliases": [],
+      "video_path": "media/video/neck-tiger-tail.mp4",
+      "bytes": 470511,
+      "sha256": "011e4718aa259242667d1a6b6edaa28e16ce8858960de932dbec150ece25d0c6",
+      "fields": {
+        "nombre": "Liberación del cuello",
+        "categoria": "Otro",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Cuello",
+        "musculos_secundarios": [
+          "Trapecios"
+        ],
+        "equipamiento": [
+          "Rodillo de espuma"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Pasa el rodillo por el lateral del cuello\nUsa solo una presión suave\nGira la cabeza despacio mientras ruedas"
+      }
+    },
+    {
+      "key": "gymplan:palmar-fascia-lacrosse-ball",
+      "aliases": [],
+      "video_path": "media/video/palmar-fascia-lacrosse-ball.mp4",
+      "bytes": 438529,
+      "sha256": "59c5ad5015abfda4df6a4bfd23c790a2421440f4c916f98c1d9031223e74dbc3",
+      "fields": {
+        "nombre": "Liberación de la palma de la mano",
+        "categoria": "Brazos",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Palma",
+        "musculos_secundarios": [
+          "Antebrazos"
+        ],
+        "equipamiento": [
+          "Pelota de masaje"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Fija la pelota bajo la palma sobre una mesa\nRueda en círculos pequeños\nAbre y cierra los dedos mientras ruedas"
+      }
+    },
+    {
+      "key": "gymplan:plantar-fascia-lacrosse-ball",
+      "aliases": [],
+      "video_path": "media/video/plantar-fascia-lacrosse-ball.mp4",
+      "bytes": 472690,
+      "sha256": "d46872c8cc73c90787012fabaea369d317a0a54999fe59cafa74c9ce895a1a6a",
+      "fields": {
+        "nombre": "Liberación de la fascia plantar",
+        "categoria": "Piernas",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Planta del pie",
+        "musculos_secundarios": [],
+        "equipamiento": [
+          "Pelota de masaje"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "De pie, coloca la pelota bajo el arco del pie\nRueda del talón a los dedos con presión suave\nDedica más tiempo a las zonas sensibles"
+      }
+    },
+    {
+      "key": "gymplan:bench-t-spine-mobilization",
+      "aliases": [],
+      "video_path": "media/video/bench-t-spine-mobilization.mp4",
+      "bytes": 451669,
+      "sha256": "40ecaa304967d7d7955eafe86d30894f8a84fcfe76207974e6f48115cfb36819",
+      "fields": {
+        "nombre": "Movilización torácica en banco",
+        "categoria": "Espalda",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Columna torácica",
+        "musculos_secundarios": [
+          "Dorsales",
+          "Deltoides"
+        ],
+        "equipamiento": [
+          "Banco"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Arrodíllate frente a un banco apoyando los codos y llevando manos detrás de la cabeza\nLleva las caderas atrás y baja suavemente el pecho hacia el suelo\nExhala para profundizar la extensión dorsal y regresa despacio"
+      }
+    },
+    {
+      "key": "gymplan:quadruped-extension-rotation",
+      "aliases": [],
+      "video_path": "media/video/quadruped-extension-rotation.mp4",
+      "bytes": 324675,
+      "sha256": "1be7abb60932def2c4c10a4598ce10bcc569462a83e47f6cecb3576af4a13cd5",
+      "fields": {
+        "nombre": "Rotación torácica en cuadrupedia",
+        "categoria": "Espalda",
+        "tipo": "Flexibilidad",
+        "unidad": "reps",
+        "musculo_principal": "Columna torácica",
+        "musculos_secundarios": [
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Movilidad",
+        "consejos": "Colócate a cuatro patas con caderas estables y una mano detrás de la cabeza\nRota la parte alta de la espalda abriendo el codo al techo siguiendo con la mirada\nPausa arriba y vuelve el codo suavemente hacia el brazo contrario"
+      }
+    },
+    {
+      "key": "gymplan:foam-rolling-thoracic-spine",
+      "aliases": [],
+      "video_path": "media/video/foam-rolling-thoracic-spine.mp4",
+      "bytes": 492439,
+      "sha256": "4ac3dbdccf1fbf4825675c64d239cd43ba06e3bd121d499ef6238b2862085778",
+      "fields": {
+        "nombre": "Rodillo de espuma para columna torácica",
+        "categoria": "Espalda",
+        "tipo": "Flexibilidad",
+        "unidad": "minutos",
+        "musculo_principal": "Columna torácica",
+        "musculos_secundarios": [
+          "Espalda alta"
+        ],
+        "equipamiento": [
+          "Rodillo de espuma"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Recuperación",
+        "consejos": "Coloca el rodillo bajo la espalda alta cruzando brazos o sujetando la cabeza\nEleva ligeramente las caderas y rueda lento entre espalda media y omóplatos\nEvita rodar directamente sobre la zona lumbar o el cuello"
+      }
+    },
+    {
+      "key": "gymplan:concept-2-rowing-machine",
+      "aliases": [],
+      "video_path": "media/video/concept-2-rowing-machine.mp4",
+      "bytes": 338748,
+      "sha256": "8030ca48e72cb01c7c1ba991c430ab6e19cdd4128004498e10abbd027892d501",
+      "fields": {
+        "nombre": "Máquina de remo",
+        "categoria": "Cardio",
+        "tipo": "Cardio",
+        "unidad": "minutos",
+        "musculo_principal": "Cuerpo completo",
+        "musculos_secundarios": [
+          "Espalda alta",
+          "Cuádriceps",
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Máquina"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Empuja primero con las piernas manteniendo brazos estirados y espalda recta\nInclínate ligeramente atrás y tira del mango hacia las costillas bajas\nVuelve en orden inverso: extiende brazos, inclina el torso y flexiona rodillas"
+      }
+    },
+    {
+      "key": "gymplan:bodyweight-jump-squat",
+      "aliases": [],
+      "video_path": "media/video/bodyweight-jump-squat.mp4",
+      "bytes": 256900,
+      "sha256": "52585247b1c49ff894ecfd5baea108c0572bb4ab55a1262229b2766d383b9f58",
+      "fields": {
+        "nombre": "Sentadilla con salto",
+        "categoria": "Otro",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuerpo completo",
+        "musculos_secundarios": [
+          "Cuádriceps",
+          "Glúteos",
+          "Gemelos"
+        ],
+        "equipamiento": [
+          "Peso corporal"
+        ],
+        "nivel": "Principiante",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Cruza los brazos sobre el pecho y baja en sentadilla hasta la paralela\nImpúlsate de forma explosiva hacia arriba desde las puntas de los pies\nAterriza suave sobre las puntas enlazando de inmediato la siguiente sentadilla"
+      }
+    },
+    {
+      "key": "gymplan:barbell-thruster",
+      "aliases": [],
+      "video_path": "media/video/barbell-thruster.mp4",
+      "bytes": 311766,
+      "sha256": "831d64b31342a10d9a6875b8a79e0a6d970e10b2fa71e93aaf35ef537dddcdb3",
+      "fields": {
+        "nombre": "Thruster con barra",
+        "categoria": "Otro",
+        "tipo": "Fuerza",
+        "unidad": "reps",
+        "musculo_principal": "Cuerpo completo",
+        "musculos_secundarios": [
+          "Cuádriceps",
+          "Deltoides",
+          "Glúteos"
+        ],
+        "equipamiento": [
+          "Barra"
+        ],
+        "nivel": "Avanzado",
+        "tipo_movimiento": "Compuesto",
+        "consejos": "Apoya la barra en los hombros delanteros y baja en sentadilla con codos altos\nSube con explosividad y aprovecha el impulso de las piernas para empujar arriba\nBaja la barra a los hombros con fluidez al iniciar la siguiente sentadilla"
+      }
+    }
+  ]
+}

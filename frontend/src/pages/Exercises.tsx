@@ -13,6 +13,24 @@ import { getExerciseMediaConfig, type ExerciseUploadFiles } from '../services/ap
 import ExerciseMedia from '../components/ExerciseMedia';
 import { isAxiosError } from 'axios';
 
+const normalizeSearch = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+const collator = new Intl.Collator('es');
+const optionsOf = (values: (string | undefined)[]) => [...new Set(values.filter((value): value is string => !!value))].sort(collator.compare);
+const filterStyle: React.CSSProperties = {
+    width: '100%', padding: '0.7rem', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)',
+    backgroundColor: 'var(--surface)', color: 'var(--text)'
+};
+const LEVELS = ['Principiante','Intermedio','Avanzado'];
+const MOVEMENTS = ['Compuesto','Aislamiento','Movilidad','Recuperación'];
+const MUSCLES = ['Pectorales','Deltoides','Deltoides posteriores','Manguito rotador','Tríceps','Bíceps','Antebrazos','Trapecios','Espalda alta','Espalda media','Dorsales','Lumbares','Abdominales','Oblicuos','Glúteos','Cuádriceps','Isquiotibiales','Aductores','Abductores','Gemelos','Tibial anterior','Flexores de cadera','Banda iliotibial','Cuello','Palma','Planta del pie','Columna torácica','Cuerpo completo'];
+const EQUIPMENT = ['Barra','Mancuernas','Banco','Polea','Máquina','Barra de dominadas','Paralelas','Barra Z','Discos','Fitball','Rodillo de espuma','Pelota de masaje','Peso corporal','Banda elástica','Kettlebell','Otro'];
+const Filter = ({label, value, options, emptyLabel = 'Todos', onChange}: {label: string; value: string; options: string[]; emptyLabel?:string; onChange: (value: string) => void;}) => <label style={{display:'grid',gap:4,fontSize:'0.85rem',fontWeight:500}}>
+    {label}<select style={filterStyle} value={value} onChange={event => onChange(event.target.value)}><option value="">{emptyLabel}</option>{options.map(option => <option key={option}>{option}</option>)}</select>
+</label>;
+const MultiOptions = ({label, values, options, onChange}: {label:string;values:string[];options:string[];onChange:(values:string[])=>void}) => <fieldset style={{border:'1px solid var(--border)',borderRadius:8,padding:10,marginBottom:16}}>
+    <legend>{label}</legend><div style={{display:'flex',flexWrap:'wrap',gap:10}}>{optionsOf([...options,...values]).map(value => <label key={value} style={{display:'inline-flex',gap:5,alignItems:'center',fontSize:'0.85rem'}}><input type="checkbox" checked={values.includes(value)} onChange={event=>onChange(event.target.checked ? [...values,value] : values.filter(v=>v!==value))}/>{value}</label>)}</div>
+</fieldset>;
+
 const Exercises: React.FC = () => {
     const { user } = React.useContext(AuthContext);
     const canEdit = user?.role === 'admin' || user?.role === 'entrenador';
@@ -31,6 +49,13 @@ const Exercises: React.FC = () => {
     const [saving, setSaving] = useState(false);
     const favorites = selection && selection.owner === user?.id ? selection.ids : undefined;
     const [searchTerm, setSearchTerm] = useState('');
+    const [category, setCategory] = useState('');
+    const [muscle, setMuscle] = useState('');
+    const [equipment, setEquipment] = useState('');
+    const [level, setLevel] = useState('');
+    const [movement, setMovement] = useState('');
+    const [exerciseType, setExerciseType] = useState('');
+
     const [isLoading, setIsLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [currentExercise, setCurrentExercise] = useState<Partial<Ejercicio>>({});
@@ -82,11 +107,19 @@ const Exercises: React.FC = () => {
         }
     };
 
-    const lowerTerm = searchTerm.trim().toLowerCase();
+    const lowerTerm = normalizeSearch(searchTerm.trim());
     const filteredExercises = exercises.filter(ex =>
         (!onlyFavorites || favorites?.includes(ex.id)) &&
-        [ex.nombre, ex.categoria].some(value => value.toLowerCase().includes(lowerTerm))
+        (!category || ex.categoria === category) &&
+        (!muscle || ex.musculo_principal === muscle || ex.musculos_secundarios?.includes(muscle)) &&
+        (!equipment || ex.equipamiento?.includes(equipment)) &&
+        (!level || ex.nivel === level) &&
+        (!movement || ex.tipo_movimiento === movement) &&
+        (!exerciseType || ex.tipo === exerciseType) &&
+        [ex.nombre, ex.categoria, ex.musculo_principal, ...(ex.musculos_secundarios || []), ...(ex.equipamiento || [])].some(value => value && normalizeSearch(value).includes(lowerTerm))
     );
+    const clearFilters = () => { setSearchTerm(''); setCategory(''); setMuscle(''); setEquipment(''); setLevel(''); setMovement(''); setExerciseType(''); setPage(1); };
+
 
     const pageSize = 24;
     const pages = Math.max(1, Math.ceil(filteredExercises.length / pageSize));
@@ -171,7 +204,8 @@ const Exercises: React.FC = () => {
                 <div style={{ position: 'relative', maxWidth: '500px' }}>
                     <Search style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--primary)' }} size={20} />
                     <Input
-                        placeholder="nombre o categoría..."
+                        placeholder="Nombre, músculo o equipamiento…"
+                        aria-label="Buscar ejercicios"
                         value={searchTerm}
                         onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
                         style={{ paddingLeft: '3rem' }}
@@ -179,6 +213,19 @@ const Exercises: React.FC = () => {
                 </div>
             </div>
 
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))',gap:12,marginBottom:16}}>
+                <Filter label="Grupo muscular" value={category} options={optionsOf(exercises.map(ex=>ex.categoria))} onChange={value=>{setCategory(value);setPage(1);}}/>
+                <Filter label="Músculo" value={muscle} options={optionsOf(exercises.flatMap(ex=>[ex.musculo_principal,...(ex.musculos_secundarios || [])]))} onChange={value=>{setMuscle(value);setPage(1);}}/>
+                <Filter label="Equipamiento" value={equipment} options={optionsOf(exercises.flatMap(ex=>ex.equipamiento || []))} onChange={value=>{setEquipment(value);setPage(1);}}/>
+                <Filter label="Nivel" value={level} options={LEVELS} onChange={value=>{setLevel(value);setPage(1);}}/>
+                <Filter label="Tipo" value={exerciseType} options={optionsOf(exercises.map(ex=>ex.tipo))} onChange={value=>{setExerciseType(value);setPage(1);}}/>
+                <Filter label="Movimiento" value={movement} options={MOVEMENTS} onChange={value=>{setMovement(value);setPage(1);}}/>
+            </div>
+            <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16,gap:12}}>
+                <p aria-live="polite" style={{margin:0}}>{filteredExercises.length} de {exercises.length} ejercicios</p>
+                <Button variant="secondary" size="sm" onClick={clearFilters}>Limpiar filtros</Button>
+            </div>
+            {!isLoading && !filteredExercises.length && !onlyFavorites && <p>No hay ejercicios que coincidan con los filtros.</p>}
             <div role="group" aria-label="Filtrar ejercicios" style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
                 <Button variant={onlyFavorites ? 'secondary' : 'primary'} aria-pressed={!onlyFavorites} onClick={() => { showFavorites(false); setPage(1); }}>Todos</Button>
                 <Button variant={onlyFavorites ? 'primary' : 'secondary'} aria-pressed={onlyFavorites} onClick={() => { showFavorites(true); setPage(1); }}>Favoritos</Button>
@@ -216,6 +263,13 @@ const Exercises: React.FC = () => {
                                 </div>
                             </div>
 
+                            <div style={{display:'grid',gap:6,marginBottom:12,fontSize:'0.85rem'}}>
+                                {exercise.musculo_principal && <span><strong>Músculo:</strong> {exercise.musculo_principal}</span>}
+                                {!!exercise.musculos_secundarios?.length && <span><strong>Secundarios:</strong> {exercise.musculos_secundarios.join(', ')}</span>}
+                                {!!exercise.equipamiento?.length && <span><strong>Equipamiento:</strong> {exercise.equipamiento.join(', ')}</span>}
+                                {exercise.nivel && <span><strong>Nivel:</strong> {exercise.nivel}{exercise.tipo_movimiento ? ' · '+exercise.tipo_movimiento:''}</span>}
+                                {exercise.consejos && <details><summary style={{cursor:'pointer'}}>Consejos de técnica</summary><ul>{exercise.consejos.split('\n').filter(Boolean).map((tip,index)=><li key={index}>{tip}</li>)}</ul>{exercise.catalog_key?.startsWith('gymplan:') && <small>Animación de referencia generada con IA · GymPlan (CC0)</small>}</details>}
+                            </div>
                             <div style={{ display: 'flex', gap: '1rem', marginTop: 'auto' }}>
                                 {selectMode ? (
                                     existingExercises.has(exercise.id) ? (
@@ -317,7 +371,7 @@ const Exercises: React.FC = () => {
                                 outline: 'none'
                             }}
                         >
-                            {['Fuerza', 'Cardio', 'Flexibilidad'].map(type => (
+                            {['Fuerza', 'Cardio', 'Flexibilidad', 'Calistenia', 'Yoga'].map(type => (
                                 <option key={type} value={type}>{type}</option>
                             ))}
                         </select>
@@ -348,6 +402,18 @@ const Exercises: React.FC = () => {
                     </div>
 
 
+                    <label style={{display:'grid',gap:4,marginBottom:16}}>Músculo principal
+                        <select style={filterStyle} value={currentExercise.musculo_principal || ''} onChange={e=>setCurrentExercise({...currentExercise,musculo_principal:e.target.value})}><option value="">Sin especificar</option>{optionsOf([...MUSCLES,currentExercise.musculo_principal]).map(value=><option key={value}>{value}</option>)}</select>
+                    </label>
+                    <MultiOptions label="Músculos secundarios" options={MUSCLES} values={currentExercise.musculos_secundarios || []} onChange={values=>setCurrentExercise({...currentExercise,musculos_secundarios:values})}/>
+                    <MultiOptions label="Equipamiento" options={EQUIPMENT} values={currentExercise.equipamiento || []} onChange={values=>setCurrentExercise({...currentExercise,equipamiento:values})}/>
+                    <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:16}}>
+                        <Filter label="Nivel" emptyLabel="Sin especificar" value={currentExercise.nivel || ''} options={LEVELS} onChange={value=>setCurrentExercise({...currentExercise,nivel:value})}/>
+                        <Filter label="Movimiento" emptyLabel="Sin especificar" value={currentExercise.tipo_movimiento || ''} options={MOVEMENTS} onChange={value=>setCurrentExercise({...currentExercise,tipo_movimiento:value})}/>
+                    </div>
+                    <label style={{display:'grid',gap:6,marginBottom:16}}>Consejos de técnica (uno por línea)
+                        <textarea style={filterStyle} rows={4} maxLength={3500} value={currentExercise.consejos || ''} onChange={e=>setCurrentExercise({...currentExercise,consejos:e.target.value})}/>
+                    </label>
                     {mediaConfig?.enabled && <div style={{ display: 'grid', gap: 12, marginBottom: 16 }}>
                         <p style={{ fontSize: '0.85rem', margin: 0 }}>Puedes subir archivos para el catálogo público. Usa únicamente medios que tengas permiso para publicar.</p>
                         {(['imagen', 'video'] as const).map(field => {

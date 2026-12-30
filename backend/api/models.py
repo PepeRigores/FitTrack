@@ -33,6 +33,14 @@ class Ejercicio(models.Model):
     unidad = models.CharField(max_length=20, choices=UNIDAD_CHOICES, default='reps')
     imagen = models.CharField(max_length=255, blank=True, null=True, help_text="Nombre del archivo en /exercises/")
     video = models.CharField(max_length=255, blank=True, null=True, help_text="Nombre del archivo en /exercises/")
+    musculo_principal = models.CharField(max_length=60, blank=True, default='')
+    musculos_secundarios = models.JSONField(default=list, blank=True)
+    equipamiento = models.JSONField(default=list, blank=True)
+    nivel = models.CharField(max_length=20, choices=[('Principiante', 'Principiante'), ('Intermedio', 'Intermedio'), ('Avanzado', 'Avanzado')], blank=True, default='')
+    tipo_movimiento = models.CharField(max_length=25, choices=[('Compuesto', 'Compuesto'), ('Aislamiento', 'Aislamiento'), ('Movilidad', 'Movilidad'), ('Recuperación', 'Recuperación')], blank=True, default='')
+    consejos = models.TextField(blank=True, default='')
+    catalog_key = models.CharField(max_length=120, blank=True, null=True, unique=True, editable=False)
+
 
     def __str__(self):
         return self.nombre

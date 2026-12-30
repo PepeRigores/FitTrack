@@ -184,3 +184,10 @@ Los archivos históricos siguen en `frontend/public/exercises/`. Los nuevos se g
 Variables privadas del backend: `IMAGEKIT_PRIVATE_KEY` (clave restringida a gestión de medios de la cuenta dedicada) y `IMAGEKIT_URL_ENDPOINT` (URL `https://ik.imagekit.io/<id>`). Si faltan, se mantiene la edición tradicional por nombre de archivo sin mostrar el selector de subida. Límites de aplicación: 2 MiB por imagen JPG/PNG/WebP y 5 MiB por MP4; objetivo recomendado para vídeos cortos: menos de 1 MiB. No se eliminan automáticamente medios antiguos al reemplazarlos; conservar los originales fuera del servicio y revisar el almacenamiento utilizado.
 
 La cuadrícula muestra 24 ejercicios por página y carga los vídeos al entrar en el área visible. El catálogo y la selección en entrenamientos mantienen la búsqueda y favoritos. Las pruebas de Django simulan ImageKit (sin usar claves o cuotas reales). La puesta en producción debe comprobar con un archivo de prueba autorizado que la URL devuelta se reproduce.
+
+### Catálogo GymPlan CC0 (v2.2.0)
+Fuente: https://github.com/namnq/workout-free-videos/tree/v2.2.0. Los 143 vídeos son animaciones de referencia generadas con IA, sin audio. El manifiesto de metadatos localizado, checksums y licencia CC0 se conservan en backend/api/catalog. Los archivos MP4 no se guardan en Git: el comando los descarga de la versión fijada, comprueba los hashes y el tamaño y los guarda en ImageKit con nombre determinista; no sobrescribe archivos. Los ejercicios coincidentes conservan su ID y relaciones; nuevas ejecuciones omiten las claves ya importadas.
+- Antes de activar la migración 0009: respaldo SQLite de producción. Ejecutar `manage.py migrate` con configuración de la versión nueva.
+- `manage.py import_gymplan`: plan sin escritura.
+- `manage.py import_gymplan --apply --limit 1`: primera subida.
+- `manage.py import_gymplan --apply`: resto de ejercicios, reanudable.
